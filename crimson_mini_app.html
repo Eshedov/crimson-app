@@ -1,0 +1,629 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>CRIMSON // NFT & PLAYEROK</title>
+  <script src="https://telegram.org/js/telegram-web-app.js"></script>
+  <style>
+    :root {
+      --bg-main: #090607;
+      --bg-card: #140b0e;
+      --bg-card-hover: #1e0f14;
+      --bg-elevated: #241017;
+      --crimson: #e11d48;
+      --crimson-bright: #ff2a55;
+      --crimson-dark: #7f1028;
+      --crimson-glow: rgba(225, 29, 72, 0.35);
+      --border: rgba(225, 29, 72, 0.24);
+      --text-main: #f9fafb;
+      --text-muted: #a8959b;
+      --radius-lg: 18px;
+      --radius-md: 14px;
+      --ease-smooth: cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    * {
+      box-sizing: border-box;
+      -webkit-tap-highlight-color: transparent;
+      user-select: none;
+    }
+
+    body {
+      margin: 0;
+      padding: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Inter, sans-serif;
+      background:
+        radial-gradient(circle at 50% -10%, rgba(225, 29, 72, 0.22), transparent 55%),
+        var(--bg-main);
+      color: var(--text-main);
+      min-height: 100vh;
+      overflow-x: hidden;
+    }
+
+    .app {
+      max-width: 520px;
+      margin: 0 auto;
+      padding: 16px 14px 96px;
+    }
+
+    .header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 14px 16px;
+      border-radius: var(--radius-lg);
+      background: linear-gradient(135deg, rgba(127, 16, 40, 0.35), rgba(20, 11, 14, 0.92));
+      border: 1px solid var(--border);
+      box-shadow: 0 10px 30px rgba(0, 0, 0, 0.55);
+      margin-bottom: 14px;
+      animation: fadeSlideDown 0.45s var(--ease-smooth) both;
+    }
+
+    .brand {
+      display: flex;
+      flex-direction: column;
+      gap: 3px;
+    }
+
+    .brand-title {
+      font-size: 17px;
+      font-weight: 800;
+      letter-spacing: 0.6px;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .pulse-dot {
+      width: 9px;
+      height: 9px;
+      border-radius: 50%;
+      background: var(--crimson-bright);
+      box-shadow: 0 0 12px var(--crimson-bright);
+      animation: pulseGlow 2s infinite ease-in-out;
+    }
+
+    .brand-sub {
+      font-size: 12px;
+      color: var(--text-muted);
+    }
+
+    .badge-crimson {
+      padding: 6px 11px;
+      border-radius: 999px;
+      font-size: 12px;
+      font-weight: 700;
+      color: #ffd6df;
+      background: rgba(225, 29, 72, 0.22);
+      border: 1px solid rgba(255, 42, 85, 0.45);
+    }
+
+    .stats-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 10px;
+      margin-bottom: 14px;
+      animation: fadeSlideUp 0.5s var(--ease-smooth) 0.05s both;
+    }
+
+    .stat-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+      padding: 12px 10px;
+      text-align: center;
+      transition: transform 0.25s var(--ease-smooth), border-color 0.25s ease, box-shadow 0.25s ease;
+    }
+
+    .stat-card:active {
+      transform: scale(0.96);
+    }
+
+    .stat-val {
+      font-size: 16px;
+      font-weight: 800;
+      color: #ff4d73;
+      margin-bottom: 3px;
+    }
+
+    .stat-lbl {
+      font-size: 11px;
+      color: var(--text-muted);
+    }
+
+    .tabs {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 8px;
+      background: #10080b;
+      padding: 6px;
+      border-radius: var(--radius-lg);
+      border: 1px solid var(--border);
+      margin-bottom: 16px;
+    }
+
+    .tab-btn {
+      border: none;
+      background: transparent;
+      color: var(--text-muted);
+      font-size: 13px;
+      font-weight: 700;
+      padding: 12px 8px;
+      border-radius: var(--radius-md);
+      cursor: pointer;
+      min-height: 44px;
+      transition: color 0.25s ease, background 0.25s ease, transform 0.18s var(--ease-smooth);
+    }
+
+    .tab-btn.active {
+      color: #fff;
+      background: linear-gradient(135deg, var(--crimson), #9f1239);
+      box-shadow: 0 6px 20px var(--crimson-glow);
+    }
+
+    .tab-btn:active {
+      transform: scale(0.95);
+    }
+
+    .screen {
+      display: none;
+      opacity: 0;
+      transform: translateY(10px);
+    }
+
+    .screen.active {
+      display: block;
+      animation: screenIn 0.35s var(--ease-smooth) forwards;
+    }
+
+    .card {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      padding: 15px;
+      margin-bottom: 12px;
+      transition: border-color 0.25s ease, background 0.25s ease;
+    }
+
+    .card-title {
+      font-size: 14px;
+      font-weight: 700;
+      margin-bottom: 10px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .btn {
+      width: 100%;
+      min-height: 48px;
+      border: none;
+      border-radius: var(--radius-md);
+      font-size: 14px;
+      font-weight: 700;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      padding: 12px 16px;
+      transition: transform 0.18s var(--ease-smooth), box-shadow 0.25s ease, background 0.25s ease;
+    }
+
+    .btn-primary {
+      background: linear-gradient(135deg, var(--crimson-bright), #be123c);
+      color: #fff;
+      box-shadow: 0 8px 24px var(--crimson-glow);
+    }
+
+    .btn-primary:active {
+      transform: scale(0.97);
+    }
+
+    .btn-ghost {
+      background: var(--bg-elevated);
+      color: var(--text-main);
+      border: 1px solid var(--border);
+    }
+
+    .btn-ghost:active {
+      transform: scale(0.97);
+      background: var(--bg-card-hover);
+    }
+
+    .btn-row {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+      margin-top: 10px;
+    }
+
+    .chips {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 12px;
+    }
+
+    .chip {
+      min-height: 38px;
+      padding: 8px 13px;
+      border-radius: 999px;
+      border: 1px solid var(--border);
+      background: var(--bg-card);
+      color: var(--text-muted);
+      font-size: 12px;
+      font-weight: 700;
+      cursor: pointer;
+      transition: all 0.22s var(--ease-smooth);
+    }
+
+    .chip.active {
+      background: rgba(225, 29, 72, 0.24);
+      border-color: var(--crimson-bright);
+      color: #fff;
+      box-shadow: 0 0 14px rgba(225, 29, 72, 0.25);
+    }
+
+    .chip:active {
+      transform: scale(0.94);
+    }
+
+    .search-input {
+      width: 100%;
+      min-height: 44px;
+      padding: 10px 14px;
+      border-radius: var(--radius-md);
+      border: 1px solid var(--border);
+      background: #0e0709;
+      color: var(--text-main);
+      font-size: 14px;
+      outline: none;
+      margin-bottom: 12px;
+      transition: border-color 0.2s ease, box-shadow 0.2s ease;
+    }
+
+    .search-input:focus {
+      border-color: var(--crimson-bright);
+      box-shadow: 0 0 0 3px rgba(225, 29, 72, 0.18);
+    }
+
+    .floor-list {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .floor-item {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 13px 14px;
+      border-radius: var(--radius-md);
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      cursor: pointer;
+      transition: transform 0.2s var(--ease-smooth), background 0.2s ease, border-color 0.2s ease;
+      animation: fadeSlideUp 0.3s var(--ease-smooth) both;
+    }
+
+    .floor-item:active {
+      transform: scale(0.98);
+    }
+
+    .floor-name {
+      font-weight: 700;
+      font-size: 14px;
+    }
+
+    .floor-market {
+      font-size: 11px;
+      color: var(--text-muted);
+      margin-top: 2px;
+    }
+
+    .floor-price {
+      font-weight: 800;
+      font-size: 14px;
+      color: #ff4d73;
+      background: rgba(225, 29, 72, 0.14);
+      padding: 6px 10px;
+      border-radius: 10px;
+      border: 1px solid rgba(225, 29, 72, 0.28);
+    }
+
+    .switch-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 12px 0;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.06);
+    }
+
+    .switch-row:last-child {
+      border-bottom: none;
+    }
+
+    .switch {
+      position: relative;
+      width: 50px;
+      height: 28px;
+      flex-shrink: 0;
+    }
+
+    .switch input {
+      opacity: 0;
+      width: 0;
+      height: 0;
+    }
+
+    .slider {
+      position: absolute;
+      inset: 0;
+      background: #2a141b;
+      border: 1px solid var(--border);
+      border-radius: 999px;
+      cursor: pointer;
+      transition: 0.28s var(--ease-smooth);
+    }
+
+    .slider:before {
+      content: "";
+      position: absolute;
+      width: 22px;
+      height: 22px;
+      left: 2px;
+      top: 2px;
+      border-radius: 50%;
+      background: #e5e7eb;
+      transition: 0.28s var(--ease-smooth);
+    }
+
+    input:checked + .slider {
+      background: linear-gradient(135deg, var(--crimson-bright), #9f1239);
+      border-color: var(--crimson-bright);
+    }
+
+    input:checked + .slider:before {
+      transform: translateX(22px);
+      background: #fff;
+    }
+
+    .toast {
+      position: fixed;
+      bottom: 20px;
+      left: 50%;
+      transform: translate(-50%, 16px);
+      background: #1d0a10;
+      color: #fff;
+      border: 1px solid var(--crimson-bright);
+      box-shadow: 0 10px 30px rgba(0, 0, 0, 0.75);
+      padding: 11px 16px;
+      border-radius: 999px;
+      font-size: 13px;
+      font-weight: 600;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.25s ease, transform 0.3s var(--ease-smooth);
+      z-index: 99;
+      white-space: nowrap;
+    }
+
+    .toast.show {
+      opacity: 1;
+      transform: translate(-50%, 0);
+    }
+
+    @keyframes screenIn {
+      from { opacity: 0; transform: translateY(10px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    @keyframes fadeSlideUp {
+      from { opacity: 0; transform: translateY(8px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    @keyframes fadeSlideDown {
+      from { opacity: 0; transform: translateY(-8px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    @keyframes pulseGlow {
+      0%, 100% { transform: scale(1); opacity: 1; }
+      50% { transform: scale(1.25); opacity: 0.75; }
+    }
+  </style>
+</head>
+<body>
+  <div class="app">
+    <div class="header">
+      <div class="brand">
+        <div class="brand-title"><span class="pulse-dot"></span>CRIMSON CONTROL</div>
+        <div class="brand-sub" id="userLabel">Playerok • NFT Hub</div>
+      </div>
+      <div class="badge-crimson">LIVE</div>
+    </div>
+
+    <div class="stats-grid">
+      <div class="stat-card">
+        <div class="stat-val" id="lotsCount">—</div>
+        <div class="stat-lbl">Лотов в кеше</div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-val" id="threadsCount">3</div>
+        <div class="stat-lbl">Потоков</div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-val" id="arStatus">OFF</div>
+        <div class="stat-lbl">Автоответ</div>
+      </div>
+    </div>
+
+    <div class="tabs">
+      <button class="tab-btn active" onclick="switchTab('floors', this)">📉 Флор NFT</button>
+      <button class="tab-btn" onclick="switchTab('actions', this)">⚡ Действия</button>
+      <button class="tab-btn" onclick="switchTab('settings', this)">⚙️ Настройки</button>
+    </div>
+
+    <div id="screen-floors" class="screen active">
+      <div class="chips" id="marketChips">
+        <button class="chip active" onclick="setMarket('ALL', this)">Все маркеты</button>
+        <button class="chip" onclick="setMarket('portals', this)">Portals</button>
+        <button class="chip" onclick="setMarket('mrkt', this)">MRKT</button>
+        <button class="chip" onclick="setMarket('tg_market', this)">Маркет ТГ</button>
+        <button class="chip" onclick="setMarket('marketapp', this)">marketapp.org</button>
+      </div>
+
+      <input class="search-input" id="searchInput" type="text" placeholder="Поиск коллекции (Mood Pack, Snoop Dogg)..." oninput="renderFloors()" />
+
+      <div class="btn-row" style="margin-top:0; margin-bottom:12px;">
+        <button class="btn btn-primary" onclick="sendAction('scan_floors', { market: currentMarket })">🔄 Парсить флур</button>
+        <button class="btn btn-ghost" onclick="sendAction('open_floors_menu', {})">📋 В боте</button>
+      </div>
+
+      <div class="floor-list" id="floorList"></div>
+    </div>
+
+    <div id="screen-actions" class="screen">
+      <div class="card">
+        <div class="card-title"><span>🚀 Быстрый запуск в боте</span></div>
+        <div style="display:flex; flex-direction:column; gap:10px;">
+          <button class="btn btn-primary" onclick="sendAction('open_missing_nft', {})">🆕 Выставить отсутствующие NFT</button>
+          <button class="btn btn-ghost" onclick="sendAction('open_mass_preview', {})">🖼 Авто-смена превью</button>
+          <button class="btn btn-ghost" onclick="sendAction('open_lots_menu', {})">📦 Категории и лоты</button>
+          <button class="btn btn-ghost" onclick="sendAction('check_chats_now', {})">💬 Проверить чаты сейчас</button>
+        </div>
+      </div>
+    </div>
+
+    <div id="screen-settings" class="screen">
+      <div class="card">
+        <div class="card-title"><span>⚙️ Параметры автоматизации</span></div>
+        <div class="switch-row">
+          <div>
+            <div style="font-weight:700; font-size:14px;">Авто-повтор при ошибках</div>
+            <div style="font-size:12px; color:var(--text-muted);">Ретраи при замене превью</div>
+          </div>
+          <label class="switch">
+            <input type="checkbox" id="optRetry" checked onchange="syncSettings()" />
+            <span class="slider"></span>
+          </label>
+        </div>
+        <div class="switch-row">
+          <div>
+            <div style="font-weight:700; font-size:14px;">Автоответчик Playerok</div>
+            <div style="font-size:12px; color:var(--text-muted);">Ответы в непрочитанных чатах</div>
+          </div>
+          <label class="switch">
+            <input type="checkbox" id="optAr" onchange="syncSettings()" />
+            <span class="slider"></span>
+          </label>
+        </div>
+        <div style="margin-top:12px;">
+          <button class="btn btn-primary" onclick="syncSettings()">💾 Сохранить и отправить в бот</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="toast" id="toast"></div>
+
+  <script>
+    const tg = window.Telegram && window.Telegram.WebApp ? window.Telegram.WebApp : null;
+    if (tg) {
+      tg.ready();
+      tg.expand();
+      tg.setHeaderColor("#090607");
+      tg.setBackgroundColor("#090607");
+    }
+
+    const params = new URLSearchParams(window.location.search);
+    document.getElementById("lotsCount").textContent = Number(params.get("lots") || 0);
+    document.getElementById("threadsCount").textContent = Number(params.get("threads") || 3);
+    const initAr = params.get("ar") === "1";
+    document.getElementById("arStatus").textContent = initAr ? "ON" : "OFF";
+    document.getElementById("userLabel").textContent = `${params.get("user") || "KiPaRA"} • NFT Hub`;
+    document.getElementById("optAr").checked = initAr;
+
+    let currentMarket = "ALL";
+    let sampleFloors = [
+      { collection: "Mood Pack", market: "Portals", floor: 12.5 },
+      { collection: "Snoop Dogg", market: "MRKT", floor: 18.0 },
+      { collection: "Chill Flame", market: "Маркет ТГ", floor: 24.4 },
+      { collection: "Lol Pop", market: "marketapp.org", floor: 31.0 },
+      { collection: "Vice Cream", market: "Portals", floor: 45.2 }
+    ];
+
+    function showToast(msg) {
+      const el = document.getElementById("toast");
+      el.textContent = msg;
+      el.classList.add("show");
+      setTimeout(() => el.classList.remove("show"), 1800);
+    }
+
+    function switchTab(tabName, btn) {
+      document.querySelectorAll(".tab-btn").forEach(b => b.classList.remove("active"));
+      btn.classList.add("active");
+      document.querySelectorAll(".screen").forEach(s => s.classList.remove("active"));
+      document.getElementById(`screen-${tabName}`).classList.add("active");
+      if (tg && tg.HapticFeedback) tg.HapticFeedback.selectionChanged();
+    }
+
+    function setMarket(m, btn) {
+      currentMarket = m;
+      document.querySelectorAll("#marketChips .chip").forEach(c => c.classList.remove("active"));
+      btn.classList.add("active");
+      if (tg && tg.HapticFeedback) tg.HapticFeedback.impactOccurred("light");
+      renderFloors();
+    }
+
+    function renderFloors() {
+      const q = document.getElementById("searchInput").value.trim().toLowerCase();
+      const list = document.getElementById("floorList");
+      const mapKey = { portals: "Portals", mrkt: "MRKT", tg_market: "Маркет ТГ", marketapp: "marketapp.org" };
+
+      const filtered = sampleFloors.filter(item => {
+        const matchM = currentMarket === "ALL" || item.market === mapKey[currentMarket] || item.market === currentMarket;
+        const matchQ = !q || item.collection.toLowerCase().includes(q);
+        return matchM && matchQ;
+      }).sort((a, b) => a.floor - b.floor);
+
+      if (!filtered.length) {
+        list.innerHTML = `<div class="card" style="text-align:center; color:var(--text-muted);">Нет записей — нажми «Парсить флур»</div>`;
+        return;
+      }
+
+      list.innerHTML = filtered.map((it, i) => `
+        <div class="floor-item" style="animation-delay:${Math.min(i * 0.03, 0.25)}s" onclick="showToast('${it.collection}: ${it.floor}')">
+          <div>
+            <div class="floor-name">${it.collection}</div>
+            <div class="floor-market">${it.market}</div>
+          </div>
+          <div class="floor-price">${it.floor}</div>
+        </div>
+      `).join("");
+    }
+
+    function sendAction(action, payload) {
+      if (tg && tg.HapticFeedback) tg.HapticFeedback.impactOccurred("medium");
+      const data = JSON.stringify({ action, payload });
+      if (tg && tg.initDataUnsafe && tg.initDataUnsafe.user) {
+        tg.sendData(data);
+      } else {
+        showToast(`Команда: ${action}`);
+      }
+    }
+
+    function syncSettings() {
+      const retry = document.getElementById("optRetry").checked;
+      const ar = document.getElementById("optAr").checked;
+      document.getElementById("arStatus").textContent = ar ? "ON" : "OFF";
+      sendAction("update_settings", { preview_retry_enabled: retry, ar_enabled: ar });
+    }
+
+    renderFloors();
+  </script>
+</body>
+</html>
