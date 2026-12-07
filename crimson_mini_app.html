@@ -19,6 +19,7 @@
       --text-main: #f9fafb;
       --text-muted: #9f8c92;
       --green: #22c55e;
+      --amber: #fbbf24;
       --radius-lg: 18px;
       --radius-md: 14px;
       --ease: cubic-bezier(0.22, 1, 0.36, 1);
@@ -43,7 +44,7 @@
     }
 
     .app {
-      max-width: 540px;
+      max-width: 560px;
       margin: 0 auto;
       padding: 18px 14px 48px;
     }
@@ -57,7 +58,7 @@
       background: linear-gradient(135deg, rgba(136, 19, 55, 0.42), rgba(19, 10, 13, 0.94));
       border: 1px solid var(--border);
       box-shadow: 0 12px 32px rgba(0, 0, 0, 0.55);
-      margin-bottom: 12px;
+      margin-bottom: 10px;
     }
 
     .brand {
@@ -98,6 +99,25 @@
       color: #ffd6df;
       background: rgba(225, 29, 72, 0.22);
       border: 1px solid rgba(255, 42, 85, 0.5);
+    }
+
+    .rates-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      padding: 8px 12px;
+      margin-bottom: 10px;
+      border-radius: 12px;
+      background: rgba(255, 42, 85, 0.08);
+      border: 1px solid var(--border-soft);
+      font-size: 11px;
+      font-weight: 700;
+      color: #e9d5db;
+    }
+
+    .rates-bar span strong {
+      color: var(--amber);
     }
 
     .stats-grid {
@@ -273,6 +293,7 @@
       display: flex;
       align-items: center;
       justify-content: space-between;
+      gap: 8px;
       margin-bottom: 10px;
     }
 
@@ -282,6 +303,37 @@
       gap: 8px;
       font-size: 14px;
       font-weight: 800;
+    }
+
+    .lane-controls {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .scroll-btn {
+      width: 28px;
+      height: 28px;
+      border-radius: 8px;
+      border: 1px solid var(--border);
+      background: #1a0b10;
+      color: #fff;
+      font-size: 16px;
+      font-weight: 800;
+      line-height: 1;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      transition: background 0.18s ease, transform 0.14s ease;
+    }
+
+    .scroll-btn:hover {
+      background: rgba(225, 29, 72, 0.35);
+    }
+
+    .scroll-btn:active {
+      transform: scale(0.9);
     }
 
     .lane-dot {
@@ -325,57 +377,86 @@
       display: flex;
       gap: 10px;
       overflow-x: auto;
-      padding-bottom: 4px;
-      scroll-snap-type: x mandatory;
-      scrollbar-width: none;
+      padding-bottom: 8px;
+      scroll-behavior: smooth;
+      cursor: grab;
+      scrollbar-width: thin;
+      scrollbar-color: rgba(225, 29, 72, 0.55) rgba(255, 255, 255, 0.04);
+    }
+
+    .gifts-strip.dragging {
+      cursor: grabbing;
+      scroll-behavior: auto;
     }
 
     .gifts-strip::-webkit-scrollbar {
-      display: none;
+      height: 5px;
+    }
+
+    .gifts-strip::-webkit-scrollbar-track {
+      background: rgba(255, 255, 255, 0.04);
+      border-radius: 999px;
+    }
+
+    .gifts-strip::-webkit-scrollbar-thumb {
+      background: rgba(225, 29, 72, 0.55);
+      border-radius: 999px;
     }
 
     .gift-card {
-      flex: 0 0 148px;
-      scroll-snap-align: start;
+      flex: 0 0 162px;
       background: #0d0609;
       border: 1px solid var(--border);
-      border-radius: 14px;
-      padding: 11px;
+      border-radius: 15px;
+      padding: 9px;
       display: flex;
       flex-direction: column;
       justify-content: space-between;
-      gap: 8px;
+      gap: 7px;
       cursor: pointer;
       transition: transform 0.18s var(--ease), border-color 0.2s ease;
     }
 
+    .gift-card:hover {
+      border-color: rgba(255, 42, 85, 0.6);
+    }
+
     .gift-card:active {
-      transform: scale(0.96);
-      border-color: var(--crimson-bright);
+      transform: scale(0.97);
     }
 
     .gift-thumb {
       width: 100%;
       aspect-ratio: 1 / 1;
-      border-radius: 10px;
+      border-radius: 11px;
       background: radial-gradient(circle at 50% 35%, rgba(225, 29, 72, 0.16), rgba(255, 255, 255, 0.03));
-      border: 1px solid rgba(255, 255, 255, 0.06);
+      border: 1px solid rgba(255, 255, 255, 0.08);
       display: flex;
       align-items: center;
       justify-content: center;
       overflow: hidden;
+      position: relative;
     }
 
     .gift-thumb img {
       width: 100%;
       height: 100%;
-      object-fit: contain;
-      padding: 6px;
       display: block;
+      pointer-events: none;
+    }
+
+    .gift-thumb img.real-nft {
+      object-fit: cover;
+      padding: 0;
+    }
+
+    .gift-thumb img.plain-attr {
+      object-fit: contain;
+      padding: 8px;
     }
 
     .gift-thumb-placeholder {
-      font-size: 24px;
+      font-size: 26px;
       opacity: 0.35;
     }
 
@@ -391,31 +472,47 @@
       font-size: 13px;
       font-weight: 800;
       color: #fff;
-      line-height: 1.25;
+      line-height: 1.2;
       display: -webkit-box;
       -webkit-line-clamp: 2;
       -webkit-box-orient: vertical;
       overflow: hidden;
-      min-height: 32px;
+      min-height: 30px;
     }
 
     .gift-meta {
       display: flex;
       align-items: center;
       justify-content: space-between;
-      font-size: 11px;
+      font-size: 10px;
       color: var(--text-muted);
     }
 
-    .gift-price {
+    .price-box {
+      background: rgba(225, 29, 72, 0.13);
+      border: 1px solid rgba(225, 29, 72, 0.32);
+      border-radius: 10px;
+      padding: 6px 7px;
+      display: flex;
+      flex-direction: column;
+      gap: 2px;
+      text-align: center;
+    }
+
+    .price-ton {
       font-size: 14px;
       font-weight: 800;
       color: #ff4d73;
-      background: rgba(225, 29, 72, 0.14);
-      border: 1px solid rgba(225, 29, 72, 0.3);
-      border-radius: 10px;
-      padding: 6px 8px;
-      text-align: center;
+    }
+
+    .price-gram-rub {
+      font-size: 10px;
+      font-weight: 700;
+      color: #fde68a;
+      line-height: 1.25;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
     }
 
     .lane-empty {
@@ -546,6 +643,11 @@
       <div class="badge-live">LIVE</div>
     </div>
 
+    <div class="rates-bar" id="ratesBar">
+      <span>⚡ GRAM: <strong id="rateGramRub">—</strong></span>
+      <span>💎 TON: <strong id="rateTonRub">—</strong></span>
+    </div>
+
     <div class="stats-grid">
       <div class="stat-card">
         <div class="stat-val" id="lotsCount">—</div>
@@ -591,7 +693,11 @@
         <div class="market-lane active-market">
           <div class="lane-header">
             <div class="lane-title"><span class="lane-dot online"></span>Marketapp</div>
-            <span class="lane-badge live" id="marketappCount">LIVE</span>
+            <div class="lane-controls">
+              <span class="lane-badge live" id="marketappCount">LIVE</span>
+              <button class="scroll-btn" type="button" onclick="scrollLane('lane-marketapp', -1)" title="Влево">‹</button>
+              <button class="scroll-btn" type="button" onclick="scrollLane('lane-marketapp', 1)" title="Вправо">›</button>
+            </div>
           </div>
           <div class="gifts-strip" id="lane-marketapp">
             <div class="lane-empty">Загружаю флуры моделей...</div>
@@ -678,6 +784,7 @@
   <div class="toast" id="toast"></div>
 
   <script>
+    const GRAM_JETTON = "EQC47093oX5Xhb0xuk2lCr2RhS8rj-vul61u4W2UH5ORmG_O";
     const tg = window.Telegram && window.Telegram.WebApp ? window.Telegram.WebApp : null;
     if (tg) {
       tg.ready();
@@ -695,6 +802,21 @@
     document.getElementById("optAr").checked = initAr;
 
     let floorsData = {};
+    let liveRates = { ton_rub: 0, gram_rub: 0, gram_ton: 0 };
+    let didDrag = false;
+
+    function fmtNum(n) {
+      return Math.round(n).toString().replace(/\B(?=(\d{3})+(?!\d))/g, " ");
+    }
+
+    function escapeHtml(str) {
+      return String(str || "")
+        .replace(/&/g, "&amp;")
+        .replace(/</g, "&lt;")
+        .replace(/>/g, "&gt;")
+        .replace(/"/g, "&quot;")
+        .replace(/'/g, "&#39;");
+    }
 
     function showToast(msg) {
       const el = document.getElementById("toast");
@@ -711,7 +833,54 @@
       if (tg && tg.HapticFeedback) tg.HapticFeedback.selectionChanged();
     }
 
+    function scrollLane(id, dir) {
+      const el = document.getElementById(id);
+      if (!el) return;
+      el.scrollBy({ left: dir * 340, behavior: "smooth" });
+    }
+
+    function setupStripInteractions(stripId) {
+      const el = document.getElementById(stripId);
+      if (!el) return;
+
+      // Горизонтальная прокрутка колёсиком мыши
+      el.addEventListener("wheel", (e) => {
+        if (Math.abs(e.deltaY) > Math.abs(e.deltaX)) {
+          e.preventDefault();
+          el.scrollLeft += e.deltaY * 1.15;
+        }
+      }, { passive: false });
+
+      // Перетаскивание мышкой влево/вправо
+      let isDown = false;
+      let startX = 0;
+      let startScroll = 0;
+
+      el.addEventListener("mousedown", (e) => {
+        isDown = true;
+        didDrag = false;
+        startX = e.pageX;
+        startScroll = el.scrollLeft;
+        el.classList.add("dragging");
+      });
+
+      window.addEventListener("mousemove", (e) => {
+        if (!isDown) return;
+        const dx = e.pageX - startX;
+        if (Math.abs(dx) > 6) didDrag = true;
+        el.scrollLeft = startScroll - dx;
+      });
+
+      window.addEventListener("mouseup", () => {
+        if (!isDown) return;
+        isDown = false;
+        el.classList.remove("dragging");
+        setTimeout(() => { didDrag = false; }, 50);
+      });
+    }
+
     function openExternal(url, title) {
+      if (didDrag) return;
       if (!url) {
         showToast(title);
         return;
@@ -723,27 +892,72 @@
       }
     }
 
+    function updateRatesBar() {
+      const gramEl = document.getElementById("rateGramRub");
+      const tonEl = document.getElementById("rateTonRub");
+      gramEl.textContent = liveRates.gram_rub > 0 ? `${liveRates.gram_rub.toFixed(4)} ₽` : "—";
+      tonEl.textContent = liveRates.ton_rub > 0 ? `${liveRates.ton_rub.toFixed(1)} ₽` : "—";
+    }
+
+    async function fetchLiveRates() {
+      try {
+        const resp = await fetch(`https://tonapi.io/v2/rates?tokens=ton,${GRAM_JETTON}&currencies=rub,ton`);
+        if (!resp.ok) return;
+        const json = await resp.json();
+        const rates = json.rates || {};
+        const tonPrices = (rates.TON && rates.TON.prices) ? rates.TON.prices : {};
+        let gramPrices = {};
+        for (const [k, v] of Object.entries(rates)) {
+          if (k.toUpperCase() !== "TON") {
+            gramPrices = (v && v.prices) ? v.prices : {};
+            break;
+          }
+        }
+        const tonRub = Number(tonPrices.RUB || 0);
+        const gramRub = Number(gramPrices.RUB || 0);
+        let gramTon = Number(gramPrices.TON || 0);
+        if (!gramTon && tonRub > 0 && gramRub > 0) gramTon = gramRub / tonRub;
+
+        if (tonRub > 0 || gramRub > 0) {
+          liveRates = { ton_rub: tonRub, gram_rub: gramRub, gram_ton: gramTon };
+          updateRatesBar();
+          renderAllLanes();
+        }
+      } catch (e) {
+        // Оставляем курсы из floors_cache.json
+      }
+    }
+
     async function loadFloorsCache() {
       try {
         const resp = await fetch(`./floors_cache.json?t=${Date.now()}`);
         if (!resp.ok) throw new Error("not found");
         floorsData = await resp.json();
+        if (floorsData._rates) {
+          liveRates = {
+            ton_rub: Number(floorsData._rates.ton_rub || 0),
+            gram_rub: Number(floorsData._rates.gram_rub || 0),
+            gram_ton: Number(floorsData._rates.gram_ton || 0),
+          };
+          updateRatesBar();
+        }
       } catch (e) {
         floorsData = {};
       }
       populateCollections();
       renderAllLanes();
+      fetchLiveRates();
     }
 
     function populateCollections() {
       const colSel = document.getElementById("collectionSelect");
-      const names = Object.keys(floorsData).sort();
+      const names = Object.keys(floorsData).filter(k => !k.startsWith("_")).sort();
       if (!names.length) {
         colSel.innerHTML = `<option value="">Нет данных</option>`;
         document.getElementById("modelSelect").innerHTML = `<option value="ALL">Все модели</option>`;
         return;
       }
-      colSel.innerHTML = names.map(n => `<option value="${n}">${n}</option>`).join("");
+      colSel.innerHTML = names.map(n => `<option value="${escapeHtml(n)}">${escapeHtml(n)}</option>`).join("");
       onCollectionChange();
     }
 
@@ -755,9 +969,25 @@
 
       modelSel.innerHTML =
         `<option value="ALL">Все модели (${modelNames.length})</option>` +
-        modelNames.map(m => `<option value="${m}">${m}</option>`).join("");
+        modelNames.map(m => `<option value="${escapeHtml(m)}">${escapeHtml(m)}</option>`).join("");
 
+      const lane = document.getElementById("lane-marketapp");
+      if (lane) lane.scrollLeft = 0;
       renderAllLanes();
+    }
+
+    function formatGramAndRub(tonVal) {
+      if (!tonVal || tonVal <= 0) return "";
+      const { gram_ton, gram_rub, ton_rub } = liveRates;
+      if (gram_ton > 0 && gram_rub > 0) {
+        const grams = tonVal / gram_ton;
+        const rubs = grams * gram_rub;
+        return `⚡ ${fmtNum(grams)} GRAM · ≈ ${fmtNum(rubs)} ₽`;
+      }
+      if (ton_rub > 0) {
+        return `≈ ${fmtNum(tonVal * ton_rub)} ₽`;
+      }
+      return "";
     }
 
     function renderAllLanes() {
@@ -781,7 +1011,8 @@
         perc: info.perc || "?",
         count: info.count ?? "—",
         url: info.url || "",
-        image: info.image || ""
+        image: info.image || "",
+        is_real_nft: Boolean(info.is_real_nft)
       }));
 
       if (selectedModel && selectedModel !== "ALL") {
@@ -799,27 +1030,40 @@
         return;
       }
 
-      lane.innerHTML = items.slice(0, 60).map(it => `
-        <div class="gift-card" onclick="openExternal('${it.url}', '${it.name}: ${it.floor_display} TON')">
-          <div class="gift-thumb">
-            ${it.image
-              ? `<img src="${it.image}" alt="${it.name}" loading="lazy" onerror="this.outerHTML='<span class=\\'gift-thumb-placeholder\\'>🎁</span>'" />`
-              : `<span class="gift-thumb-placeholder">🎁</span>`
-            }
-          </div>
-          <div>
-            <div class="gift-col">${colName}</div>
-            <div class="gift-model">${it.name}</div>
-          </div>
-          <div>
-            <div class="gift-meta">
-              <span>Редкость ${it.perc}%</span>
-              <span>#${it.count}</span>
+      lane.innerHTML = items.map(it => {
+        const gramRubLine = formatGramAndRub(it.floor_ton);
+        const imgClass = it.is_real_nft ? "real-nft" : "plain-attr";
+        return `
+          <div class="gift-card" data-url="${escapeHtml(it.url)}" data-title="${escapeHtml(it.name)}: ${escapeHtml(it.floor_display)} TON">
+            <div class="gift-thumb">
+              ${it.image
+                ? `<img class="${imgClass}" src="${escapeHtml(it.image)}" alt="${escapeHtml(it.name)}" loading="lazy" onerror="this.outerHTML='<span class=\\'gift-thumb-placeholder\\'>🎁</span>'" />`
+                : `<span class="gift-thumb-placeholder">🎁</span>`
+              }
             </div>
-            <div class="gift-price" style="margin-top:6px;">💎 ${it.floor_display}</div>
+            <div>
+              <div class="gift-col">${escapeHtml(colName)}</div>
+              <div class="gift-model">${escapeHtml(it.name)}</div>
+            </div>
+            <div>
+              <div class="gift-meta">
+                <span>Редкость ${escapeHtml(it.perc)}%</span>
+                <span>#${escapeHtml(it.count)}</span>
+              </div>
+              <div class="price-box" style="margin-top:6px;">
+                <div class="price-ton">💎 ${escapeHtml(it.floor_display)} TON</div>
+                ${gramRubLine ? `<div class="price-gram-rub">${gramRubLine}</div>` : ""}
+              </div>
+            </div>
           </div>
-        </div>
-      `).join("");
+        `;
+      }).join("");
+
+      lane.querySelectorAll(".gift-card").forEach(card => {
+        card.addEventListener("click", () => {
+          openExternal(card.dataset.url, card.dataset.title);
+        });
+      });
     }
 
     function sendAction(action, payload) {
@@ -839,6 +1083,7 @@
       sendAction("update_settings", { preview_retry_enabled: retry, ar_enabled: ar });
     }
 
+    setupStripInteractions("lane-marketapp");
     loadFloorsCache();
   </script>
 </body>
