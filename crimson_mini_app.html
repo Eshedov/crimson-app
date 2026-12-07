@@ -7,20 +7,21 @@
   <script src="https://telegram.org/js/telegram-web-app.js"></script>
   <style>
     :root {
-      --bg-main: #090607;
-      --bg-card: #140b0e;
-      --bg-card-hover: #1e0f14;
-      --bg-elevated: #241017;
+      --bg-main: #080506;
+      --bg-card: #130a0d;
+      --bg-card-2: #1a0d12;
+      --bg-elevated: #231017;
       --crimson: #e11d48;
       --crimson-bright: #ff2a55;
-      --crimson-dark: #7f1028;
       --crimson-glow: rgba(225, 29, 72, 0.35);
-      --border: rgba(225, 29, 72, 0.24);
+      --border: rgba(255, 42, 85, 0.22);
+      --border-soft: rgba(255, 255, 255, 0.07);
       --text-main: #f9fafb;
-      --text-muted: #a8959b;
+      --text-muted: #9f8c92;
+      --green: #22c55e;
       --radius-lg: 18px;
       --radius-md: 14px;
-      --ease-smooth: cubic-bezier(0.22, 1, 0.36, 1);
+      --ease: cubic-bezier(0.22, 1, 0.36, 1);
     }
 
     * {
@@ -34,7 +35,7 @@
       padding: 0;
       font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Inter, sans-serif;
       background:
-        radial-gradient(circle at 50% -10%, rgba(225, 29, 72, 0.22), transparent 55%),
+        radial-gradient(circle at 50% -5%, rgba(225, 29, 72, 0.24), transparent 52%),
         var(--bg-main);
       color: var(--text-main);
       min-height: 100vh;
@@ -42,9 +43,9 @@
     }
 
     .app {
-      max-width: 520px;
+      max-width: 540px;
       margin: 0 auto;
-      padding: 16px 14px 96px;
+      padding: 18px 14px 48px;
     }
 
     .header {
@@ -53,11 +54,10 @@
       justify-content: space-between;
       padding: 14px 16px;
       border-radius: var(--radius-lg);
-      background: linear-gradient(135deg, rgba(127, 16, 40, 0.35), rgba(20, 11, 14, 0.92));
+      background: linear-gradient(135deg, rgba(136, 19, 55, 0.42), rgba(19, 10, 13, 0.94));
       border: 1px solid var(--border);
-      box-shadow: 0 10px 30px rgba(0, 0, 0, 0.55);
-      margin-bottom: 14px;
-      animation: fadeSlideDown 0.45s var(--ease-smooth) both;
+      box-shadow: 0 12px 32px rgba(0, 0, 0, 0.55);
+      margin-bottom: 12px;
     }
 
     .brand {
@@ -67,9 +67,9 @@
     }
 
     .brand-title {
-      font-size: 17px;
+      font-size: 16px;
       font-weight: 800;
-      letter-spacing: 0.6px;
+      letter-spacing: 0.7px;
       display: flex;
       align-items: center;
       gap: 8px;
@@ -89,42 +89,37 @@
       color: var(--text-muted);
     }
 
-    .badge-crimson {
-      padding: 6px 11px;
+    .badge-live {
+      padding: 5px 10px;
       border-radius: 999px;
-      font-size: 12px;
-      font-weight: 700;
+      font-size: 11px;
+      font-weight: 800;
+      letter-spacing: 0.5px;
       color: #ffd6df;
       background: rgba(225, 29, 72, 0.22);
-      border: 1px solid rgba(255, 42, 85, 0.45);
+      border: 1px solid rgba(255, 42, 85, 0.5);
     }
 
     .stats-grid {
       display: grid;
       grid-template-columns: repeat(3, 1fr);
-      gap: 10px;
-      margin-bottom: 14px;
-      animation: fadeSlideUp 0.5s var(--ease-smooth) 0.05s both;
+      gap: 8px;
+      margin-bottom: 12px;
     }
 
     .stat-card {
       background: var(--bg-card);
-      border: 1px solid var(--border);
+      border: 1px solid var(--border-soft);
       border-radius: var(--radius-md);
-      padding: 12px 10px;
+      padding: 10px 8px;
       text-align: center;
-      transition: transform 0.25s var(--ease-smooth), border-color 0.25s ease, box-shadow 0.25s ease;
-    }
-
-    .stat-card:active {
-      transform: scale(0.96);
     }
 
     .stat-val {
       font-size: 16px;
       font-weight: 800;
       color: #ff4d73;
-      margin-bottom: 3px;
+      margin-bottom: 2px;
     }
 
     .stat-lbl {
@@ -135,12 +130,12 @@
     .tabs {
       display: grid;
       grid-template-columns: repeat(3, 1fr);
-      gap: 8px;
+      gap: 6px;
       background: #10080b;
-      padding: 6px;
+      padding: 5px;
       border-radius: var(--radius-lg);
       border: 1px solid var(--border);
-      margin-bottom: 16px;
+      margin-bottom: 14px;
     }
 
     .tab-btn {
@@ -149,76 +144,103 @@
       color: var(--text-muted);
       font-size: 13px;
       font-weight: 700;
-      padding: 12px 8px;
+      padding: 11px 6px;
       border-radius: var(--radius-md);
       cursor: pointer;
-      min-height: 44px;
-      transition: color 0.25s ease, background 0.25s ease, transform 0.18s var(--ease-smooth);
+      transition: all 0.22s var(--ease);
     }
 
     .tab-btn.active {
       color: #fff;
       background: linear-gradient(135deg, var(--crimson), #9f1239);
-      box-shadow: 0 6px 20px var(--crimson-glow);
-    }
-
-    .tab-btn:active {
-      transform: scale(0.95);
+      box-shadow: 0 6px 18px var(--crimson-glow);
     }
 
     .screen {
       display: none;
-      opacity: 0;
-      transform: translateY(10px);
     }
 
     .screen.active {
       display: block;
-      animation: screenIn 0.35s var(--ease-smooth) forwards;
+      animation: fadeIn 0.28s var(--ease) forwards;
     }
 
-    .card {
+    .filters-card {
       background: var(--bg-card);
       border: 1px solid var(--border);
       border-radius: var(--radius-lg);
-      padding: 15px;
-      margin-bottom: 12px;
-      transition: border-color 0.25s ease, background 0.25s ease;
+      padding: 12px;
+      margin-bottom: 14px;
     }
 
-    .card-title {
-      font-size: 14px;
+    .filters-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 8px;
+      margin-bottom: 8px;
+    }
+
+    .field-label {
+      font-size: 11px;
       font-weight: 700;
-      margin-bottom: 10px;
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
+      color: var(--text-muted);
+      margin-bottom: 5px;
+      display: block;
+      text-transform: uppercase;
+      letter-spacing: 0.4px;
+    }
+
+    .select-input,
+    .search-input {
+      width: 100%;
+      min-height: 40px;
+      padding: 8px 12px;
+      border-radius: 12px;
+      border: 1px solid var(--border);
+      background: #0c0608;
+      color: var(--text-main);
+      font-size: 13px;
+      font-weight: 600;
+      outline: none;
+    }
+
+    .select-input:focus,
+    .search-input:focus {
+      border-color: var(--crimson-bright);
+      box-shadow: 0 0 0 3px rgba(225, 29, 72, 0.16);
+    }
+
+    .btn-row {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 8px;
+      margin-top: 8px;
     }
 
     .btn {
       width: 100%;
-      min-height: 48px;
+      min-height: 42px;
       border: none;
-      border-radius: var(--radius-md);
-      font-size: 14px;
+      border-radius: 12px;
+      font-size: 13px;
       font-weight: 700;
       cursor: pointer;
       display: flex;
       align-items: center;
       justify-content: center;
-      gap: 8px;
-      padding: 12px 16px;
-      transition: transform 0.18s var(--ease-smooth), box-shadow 0.25s ease, background 0.25s ease;
+      gap: 6px;
+      padding: 10px 12px;
+      transition: transform 0.16s var(--ease), opacity 0.2s ease;
+    }
+
+    .btn:active {
+      transform: scale(0.97);
     }
 
     .btn-primary {
       background: linear-gradient(135deg, var(--crimson-bright), #be123c);
       color: #fff;
-      box-shadow: 0 8px 24px var(--crimson-glow);
-    }
-
-    .btn-primary:active {
-      transform: scale(0.97);
+      box-shadow: 0 6px 20px var(--crimson-glow);
     }
 
     .btn-ghost {
@@ -227,110 +249,173 @@
       border: 1px solid var(--border);
     }
 
-    .btn-ghost:active {
-      transform: scale(0.97);
-      background: var(--bg-card-hover);
-    }
-
-    .btn-row {
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 10px;
-      margin-top: 10px;
-    }
-
-    .chips {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 8px;
-      margin-bottom: 12px;
-    }
-
-    .chip {
-      min-height: 38px;
-      padding: 8px 13px;
-      border-radius: 999px;
-      border: 1px solid var(--border);
-      background: var(--bg-card);
-      color: var(--text-muted);
-      font-size: 12px;
-      font-weight: 700;
-      cursor: pointer;
-      transition: all 0.22s var(--ease-smooth);
-    }
-
-    .chip.active {
-      background: rgba(225, 29, 72, 0.24);
-      border-color: var(--crimson-bright);
-      color: #fff;
-      box-shadow: 0 0 14px rgba(225, 29, 72, 0.25);
-    }
-
-    .chip:active {
-      transform: scale(0.94);
-    }
-
-    .search-input {
-      width: 100%;
-      min-height: 44px;
-      padding: 10px 14px;
-      border-radius: var(--radius-md);
-      border: 1px solid var(--border);
-      background: #0e0709;
-      color: var(--text-main);
-      font-size: 14px;
-      outline: none;
-      margin-bottom: 12px;
-      transition: border-color 0.2s ease, box-shadow 0.2s ease;
-    }
-
-    .search-input:focus {
-      border-color: var(--crimson-bright);
-      box-shadow: 0 0 0 3px rgba(225, 29, 72, 0.18);
-    }
-
-    .floor-list {
+    /* 4 Линейки маркетов */
+    .market-lanes {
       display: flex;
       flex-direction: column;
-      gap: 8px;
+      gap: 12px;
     }
 
-    .floor-item {
+    .market-lane {
+      background: linear-gradient(180deg, var(--bg-card-2), var(--bg-card));
+      border: 1px solid var(--border-soft);
+      border-radius: var(--radius-lg);
+      padding: 12px;
+      overflow: hidden;
+    }
+
+    .market-lane.active-market {
+      border-color: var(--border);
+      box-shadow: 0 8px 24px rgba(0, 0, 0, 0.35);
+    }
+
+    .lane-header {
       display: flex;
       align-items: center;
       justify-content: space-between;
-      padding: 13px 14px;
-      border-radius: var(--radius-md);
-      background: var(--bg-card);
-      border: 1px solid var(--border);
-      cursor: pointer;
-      transition: transform 0.2s var(--ease-smooth), background 0.2s ease, border-color 0.2s ease;
-      animation: fadeSlideUp 0.3s var(--ease-smooth) both;
+      margin-bottom: 10px;
     }
 
-    .floor-item:active {
-      transform: scale(0.98);
-    }
-
-    .floor-name {
-      font-weight: 700;
+    .lane-title {
+      display: flex;
+      align-items: center;
+      gap: 8px;
       font-size: 14px;
+      font-weight: 800;
     }
 
-    .floor-market {
+    .lane-dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+    }
+
+    .lane-dot.online {
+      background: var(--green);
+      box-shadow: 0 0 10px rgba(34, 197, 94, 0.7);
+    }
+
+    .lane-dot.offline {
+      background: #6b5b60;
+    }
+
+    .lane-badge {
+      font-size: 10px;
+      font-weight: 800;
+      padding: 4px 8px;
+      border-radius: 999px;
+      text-transform: uppercase;
+      letter-spacing: 0.4px;
+    }
+
+    .lane-badge.live {
+      color: #bbf7d0;
+      background: rgba(34, 197, 94, 0.16);
+      border: 1px solid rgba(34, 197, 94, 0.4);
+    }
+
+    .lane-badge.soon {
+      color: var(--text-muted);
+      background: rgba(255, 255, 255, 0.05);
+      border: 1px solid rgba(255, 255, 255, 0.1);
+    }
+
+    /* Горизонтальная линейка гифтов */
+    .gifts-strip {
+      display: flex;
+      gap: 10px;
+      overflow-x: auto;
+      padding-bottom: 4px;
+      scroll-snap-type: x mandatory;
+      scrollbar-width: none;
+    }
+
+    .gifts-strip::-webkit-scrollbar {
+      display: none;
+    }
+
+    .gift-card {
+      flex: 0 0 148px;
+      scroll-snap-align: start;
+      background: #0d0609;
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 11px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 8px;
+      cursor: pointer;
+      transition: transform 0.18s var(--ease), border-color 0.2s ease;
+    }
+
+    .gift-card:active {
+      transform: scale(0.96);
+      border-color: var(--crimson-bright);
+    }
+
+    .gift-col {
+      font-size: 10px;
+      color: var(--text-muted);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .gift-model {
+      font-size: 13px;
+      font-weight: 800;
+      color: #fff;
+      line-height: 1.25;
+      display: -webkit-box;
+      -webkit-line-clamp: 2;
+      -webkit-box-orient: vertical;
+      overflow: hidden;
+      min-height: 32px;
+    }
+
+    .gift-meta {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
       font-size: 11px;
       color: var(--text-muted);
-      margin-top: 2px;
     }
 
-    .floor-price {
-      font-weight: 800;
+    .gift-price {
       font-size: 14px;
+      font-weight: 800;
       color: #ff4d73;
       background: rgba(225, 29, 72, 0.14);
-      padding: 6px 10px;
+      border: 1px solid rgba(225, 29, 72, 0.3);
       border-radius: 10px;
-      border: 1px solid rgba(225, 29, 72, 0.28);
+      padding: 6px 8px;
+      text-align: center;
+    }
+
+    .lane-empty {
+      width: 100%;
+      padding: 16px 12px;
+      border-radius: 12px;
+      background: rgba(255, 255, 255, 0.02);
+      border: 1px dashed rgba(255, 255, 255, 0.1);
+      color: var(--text-muted);
+      font-size: 12px;
+      text-align: center;
+    }
+
+    .card {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      padding: 14px;
+      margin-bottom: 12px;
+    }
+
+    .card-title {
+      font-size: 14px;
+      font-weight: 800;
+      margin-bottom: 10px;
     }
 
     .switch-row {
@@ -347,8 +432,8 @@
 
     .switch {
       position: relative;
-      width: 50px;
-      height: 28px;
+      width: 48px;
+      height: 26px;
       flex-shrink: 0;
     }
 
@@ -365,19 +450,19 @@
       border: 1px solid var(--border);
       border-radius: 999px;
       cursor: pointer;
-      transition: 0.28s var(--ease-smooth);
+      transition: 0.25s var(--ease);
     }
 
     .slider:before {
       content: "";
       position: absolute;
-      width: 22px;
-      height: 22px;
+      width: 20px;
+      height: 20px;
       left: 2px;
       top: 2px;
       border-radius: 50%;
       background: #e5e7eb;
-      transition: 0.28s var(--ease-smooth);
+      transition: 0.25s var(--ease);
     }
 
     input:checked + .slider {
@@ -392,20 +477,20 @@
 
     .toast {
       position: fixed;
-      bottom: 20px;
+      bottom: 18px;
       left: 50%;
       transform: translate(-50%, 16px);
       background: #1d0a10;
       color: #fff;
       border: 1px solid var(--crimson-bright);
       box-shadow: 0 10px 30px rgba(0, 0, 0, 0.75);
-      padding: 11px 16px;
+      padding: 10px 16px;
       border-radius: 999px;
-      font-size: 13px;
-      font-weight: 600;
+      font-size: 12px;
+      font-weight: 700;
       opacity: 0;
       pointer-events: none;
-      transition: opacity 0.25s ease, transform 0.3s var(--ease-smooth);
+      transition: opacity 0.22s ease, transform 0.26s var(--ease);
       z-index: 99;
       white-space: nowrap;
     }
@@ -415,24 +500,14 @@
       transform: translate(-50%, 0);
     }
 
-    @keyframes screenIn {
-      from { opacity: 0; transform: translateY(10px); }
-      to { opacity: 1; transform: translateY(0); }
-    }
-
-    @keyframes fadeSlideUp {
+    @keyframes fadeIn {
       from { opacity: 0; transform: translateY(8px); }
-      to { opacity: 1; transform: translateY(0); }
-    }
-
-    @keyframes fadeSlideDown {
-      from { opacity: 0; transform: translateY(-8px); }
       to { opacity: 1; transform: translateY(0); }
     }
 
     @keyframes pulseGlow {
       0%, 100% { transform: scale(1); opacity: 1; }
-      50% { transform: scale(1.25); opacity: 0.75; }
+      50% { transform: scale(1.25); opacity: 0.7; }
     }
   </style>
 </head>
@@ -441,9 +516,9 @@
     <div class="header">
       <div class="brand">
         <div class="brand-title"><span class="pulse-dot"></span>CRIMSON CONTROL</div>
-        <div class="brand-sub" id="userLabel">Playerok • NFT Hub</div>
+        <div class="brand-sub" id="userLabel">KiPaRA • NFT Hub</div>
       </div>
-      <div class="badge-crimson">LIVE</div>
+      <div class="badge-live">LIVE</div>
     </div>
 
     <div class="stats-grid">
@@ -462,33 +537,80 @@
     </div>
 
     <div class="tabs">
-      <button class="tab-btn active" onclick="switchTab('floors', this)">📉 Флор NFT</button>
+      <button class="tab-btn active" onclick="switchTab('floors', this)">📉 Маркеты</button>
       <button class="tab-btn" onclick="switchTab('actions', this)">⚡ Действия</button>
       <button class="tab-btn" onclick="switchTab('settings', this)">⚙️ Настройки</button>
     </div>
 
     <div id="screen-floors" class="screen active">
-      <div class="chips" id="marketChips">
-        <button class="chip active" onclick="setMarket('ALL', this)">Все маркеты</button>
-        <button class="chip" onclick="setMarket('portals', this)">Portals</button>
-        <button class="chip" onclick="setMarket('mrkt', this)">MRKT</button>
-        <button class="chip" onclick="setMarket('tg_market', this)">Маркет ТГ</button>
-        <button class="chip" onclick="setMarket('marketapp', this)">marketapp.org</button>
+      <div class="filters-card">
+        <div class="filters-grid">
+          <div>
+            <label class="field-label" for="collectionSelect">Коллекция</label>
+            <select class="select-input" id="collectionSelect" onchange="onCollectionChange()"></select>
+          </div>
+          <div>
+            <label class="field-label" for="modelSelect">Модель</label>
+            <select class="select-input" id="modelSelect" onchange="renderAllLanes()"></select>
+          </div>
+        </div>
+        <input class="search-input" id="modelSearch" type="text" placeholder="Быстрый поиск модели (например Milano)..." oninput="renderAllLanes()" />
+        <div class="btn-row">
+          <button class="btn btn-primary" onclick="sendAction('scan_floors', { market: 'ALL' })">🔄 Обновить в боте</button>
+          <button class="btn btn-ghost" onclick="sendAction('open_floors_menu', {})">📋 Открыть в боте</button>
+        </div>
       </div>
 
-      <input class="search-input" id="searchInput" type="text" placeholder="Поиск коллекции (Mood Pack, Snoop Dogg)..." oninput="renderFloors()" />
+      <div class="market-lanes">
+        <!-- 1. Marketapp (LIVE) -->
+        <div class="market-lane active-market">
+          <div class="lane-header">
+            <div class="lane-title"><span class="lane-dot online"></span>Marketapp</div>
+            <span class="lane-badge live" id="marketappCount">LIVE</span>
+          </div>
+          <div class="gifts-strip" id="lane-marketapp">
+            <div class="lane-empty">Загружаю флуры моделей...</div>
+          </div>
+        </div>
 
-      <div class="btn-row" style="margin-top:0; margin-bottom:12px;">
-        <button class="btn btn-primary" onclick="sendAction('scan_floors', { market: currentMarket })">🔄 Парсить флур</button>
-        <button class="btn btn-ghost" onclick="sendAction('open_floors_menu', {})">📋 В боте</button>
+        <!-- 2. MRKT -->
+        <div class="market-lane">
+          <div class="lane-header">
+            <div class="lane-title"><span class="lane-dot offline"></span>MRKT</div>
+            <span class="lane-badge soon">Скоро</span>
+          </div>
+          <div class="gifts-strip" id="lane-mrkt">
+            <div class="lane-empty">Подключим MRKT — здесь в линейку появятся лоты выбранной модели</div>
+          </div>
+        </div>
+
+        <!-- 3. Portals -->
+        <div class="market-lane">
+          <div class="lane-header">
+            <div class="lane-title"><span class="lane-dot offline"></span>Portals</div>
+            <span class="lane-badge soon">Скоро</span>
+          </div>
+          <div class="gifts-strip" id="lane-portals">
+            <div class="lane-empty">Подключим Portals — здесь в линейку появятся лоты выбранной модели</div>
+          </div>
+        </div>
+
+        <!-- 4. Telegram -->
+        <div class="market-lane">
+          <div class="lane-header">
+            <div class="lane-title"><span class="lane-dot offline"></span>Telegram Market</div>
+            <span class="lane-badge soon">Скоро</span>
+          </div>
+          <div class="gifts-strip" id="lane-telegram">
+            <div class="lane-empty">Подключим Маркет ТГ — здесь в линейку появятся лоты выбранной модели</div>
+          </div>
+        </div>
       </div>
-
-      <div class="floor-list" id="floorList"></div>
     </div>
 
     <div id="screen-actions" class="screen">
       <div class="card">
-        <div class="card-title"><span>🚀 Быстрый запуск в боте</span></div>
+        <div class="card-title">🚀 Быстрый запуск в боте</div>
         <div style="display:flex; flex-direction:column; gap:10px;">
           <button class="btn btn-primary" onclick="sendAction('open_missing_nft', {})">🆕 Выставить отсутствующие NFT</button>
           <button class="btn btn-ghost" onclick="sendAction('open_mass_preview', {})">🖼 Авто-смена превью</button>
@@ -500,11 +622,11 @@
 
     <div id="screen-settings" class="screen">
       <div class="card">
-        <div class="card-title"><span>⚙️ Параметры автоматизации</span></div>
+        <div class="card-title">⚙️ Параметры автоматизации</div>
         <div class="switch-row">
           <div>
-            <div style="font-weight:700; font-size:14px;">Авто-повтор при ошибках</div>
-            <div style="font-size:12px; color:var(--text-muted);">Ретраи при замене превью</div>
+            <div style="font-weight:700; font-size:13px;">Авто-повтор при ошибках</div>
+            <div style="font-size:11px; color:var(--text-muted);">Ретраи при замене превью</div>
           </div>
           <label class="switch">
             <input type="checkbox" id="optRetry" checked onchange="syncSettings()" />
@@ -513,8 +635,8 @@
         </div>
         <div class="switch-row">
           <div>
-            <div style="font-weight:700; font-size:14px;">Автоответчик Playerok</div>
-            <div style="font-size:12px; color:var(--text-muted);">Ответы в непрочитанных чатах</div>
+            <div style="font-weight:700; font-size:13px;">Автоответчик Playerok</div>
+            <div style="font-size:11px; color:var(--text-muted);">Ответы в непрочитанных чатах</div>
           </div>
           <label class="switch">
             <input type="checkbox" id="optAr" onchange="syncSettings()" />
@@ -522,7 +644,7 @@
           </label>
         </div>
         <div style="margin-top:12px;">
-          <button class="btn btn-primary" onclick="syncSettings()">💾 Сохранить и отправить в бот</button>
+          <button class="btn btn-primary" onclick="syncSettings()">💾 Сохранить в бот</button>
         </div>
       </div>
     </div>
@@ -535,8 +657,8 @@
     if (tg) {
       tg.ready();
       tg.expand();
-      tg.setHeaderColor("#090607");
-      tg.setBackgroundColor("#090607");
+      tg.setHeaderColor("#080506");
+      tg.setBackgroundColor("#080506");
     }
 
     const params = new URLSearchParams(window.location.search);
@@ -547,14 +669,7 @@
     document.getElementById("userLabel").textContent = `${params.get("user") || "KiPaRA"} • NFT Hub`;
     document.getElementById("optAr").checked = initAr;
 
-    let currentMarket = "ALL";
-    let sampleFloors = [
-      { collection: "Mood Pack", market: "Portals", floor: 12.5 },
-      { collection: "Snoop Dogg", market: "MRKT", floor: 18.0 },
-      { collection: "Chill Flame", market: "Маркет ТГ", floor: 24.4 },
-      { collection: "Lol Pop", market: "marketapp.org", floor: 31.0 },
-      { collection: "Vice Cream", market: "Portals", floor: 45.2 }
-    ];
+    let floorsData = {};
 
     function showToast(msg) {
       const el = document.getElementById("toast");
@@ -571,37 +686,106 @@
       if (tg && tg.HapticFeedback) tg.HapticFeedback.selectionChanged();
     }
 
-    function setMarket(m, btn) {
-      currentMarket = m;
-      document.querySelectorAll("#marketChips .chip").forEach(c => c.classList.remove("active"));
-      btn.classList.add("active");
-      if (tg && tg.HapticFeedback) tg.HapticFeedback.impactOccurred("light");
-      renderFloors();
+    function openExternal(url, title) {
+      if (!url) {
+        showToast(title);
+        return;
+      }
+      if (tg && tg.openLink) {
+        tg.openLink(url);
+      } else {
+        window.open(url, "_blank");
+      }
     }
 
-    function renderFloors() {
-      const q = document.getElementById("searchInput").value.trim().toLowerCase();
-      const list = document.getElementById("floorList");
-      const mapKey = { portals: "Portals", mrkt: "MRKT", tg_market: "Маркет ТГ", marketapp: "marketapp.org" };
+    async function loadFloorsCache() {
+      try {
+        const resp = await fetch(`./floors_cache.json?t=${Date.now()}`);
+        if (!resp.ok) throw new Error("not found");
+        floorsData = await resp.json();
+      } catch (e) {
+        floorsData = {};
+      }
+      populateCollections();
+      renderAllLanes();
+    }
 
-      const filtered = sampleFloors.filter(item => {
-        const matchM = currentMarket === "ALL" || item.market === mapKey[currentMarket] || item.market === currentMarket;
-        const matchQ = !q || item.collection.toLowerCase().includes(q);
-        return matchM && matchQ;
-      }).sort((a, b) => a.floor - b.floor);
+    function populateCollections() {
+      const colSel = document.getElementById("collectionSelect");
+      const names = Object.keys(floorsData).sort();
+      if (!names.length) {
+        colSel.innerHTML = `<option value="">Нет данных</option>`;
+        document.getElementById("modelSelect").innerHTML = `<option value="ALL">Все модели</option>`;
+        return;
+      }
+      colSel.innerHTML = names.map(n => `<option value="${n}">${n}</option>`).join("");
+      onCollectionChange();
+    }
 
-      if (!filtered.length) {
-        list.innerHTML = `<div class="card" style="text-align:center; color:var(--text-muted);">Нет записей — нажми «Парсить флур»</div>`;
+    function onCollectionChange() {
+      const colName = document.getElementById("collectionSelect").value;
+      const modelSel = document.getElementById("modelSelect");
+      const modelsObj = (floorsData[colName] && floorsData[colName].models) ? floorsData[colName].models : {};
+      const modelNames = Object.keys(modelsObj).sort();
+
+      modelSel.innerHTML =
+        `<option value="ALL">Все модели (${modelNames.length})</option>` +
+        modelNames.map(m => `<option value="${m}">${m}</option>`).join("");
+
+      renderAllLanes();
+    }
+
+    function renderAllLanes() {
+      const colName = document.getElementById("collectionSelect").value;
+      const selectedModel = document.getElementById("modelSelect").value;
+      const query = document.getElementById("modelSearch").value.trim().toLowerCase();
+      const lane = document.getElementById("lane-marketapp");
+      const badge = document.getElementById("marketappCount");
+
+      if (!colName || !floorsData[colName]) {
+        badge.textContent = "0 шт.";
+        lane.innerHTML = `<div class="lane-empty">Залей floors_cache.json в репозиторий GitHub Pages, чтобы видеть живые флуры моделей</div>`;
         return;
       }
 
-      list.innerHTML = filtered.map((it, i) => `
-        <div class="floor-item" style="animation-delay:${Math.min(i * 0.03, 0.25)}s" onclick="showToast('${it.collection}: ${it.floor}')">
+      const modelsObj = floorsData[colName].models || {};
+      let items = Object.entries(modelsObj).map(([name, info]) => ({
+        name,
+        floor_ton: info.floor_ton,
+        floor_display: info.floor_display || "—",
+        perc: info.perc || "?",
+        count: info.count ?? "—",
+        url: info.url || ""
+      }));
+
+      if (selectedModel && selectedModel !== "ALL") {
+        items = items.filter(it => it.name === selectedModel);
+      }
+      if (query) {
+        items = items.filter(it => it.name.toLowerCase().includes(query));
+      }
+
+      items.sort((a, b) => (a.floor_ton ?? 999999999) - (b.floor_ton ?? 999999999));
+      badge.textContent = `${items.length} мод.`;
+
+      if (!items.length) {
+        lane.innerHTML = `<div class="lane-empty">По фильтру моделей ничего не найдено</div>`;
+        return;
+      }
+
+      lane.innerHTML = items.slice(0, 60).map(it => `
+        <div class="gift-card" onclick="openExternal('${it.url}', '${it.name}: ${it.floor_display} TON')">
           <div>
-            <div class="floor-name">${it.collection}</div>
-            <div class="floor-market">${it.market}</div>
+            <div class="gift-col">${colName}</div>
+            <div class="gift-model">${it.name}</div>
           </div>
-          <div class="floor-price">${it.floor}</div>
+          <div>
+            <div class="gift-meta">
+              <span>Редкость ${it.perc}%</span>
+              <span>#${it.count}</span>
+            </div>
+            <div class="gift-price" style="margin-top:6px;">💎 ${it.floor_display}</div>
+          </div>
         </div>
       `).join("");
     }
@@ -623,7 +807,7 @@
       sendAction("update_settings", { preview_retry_enabled: retry, ar_enabled: ar });
     }
 
-    renderFloors();
+    loadFloorsCache();
   </script>
 </body>
 </html>
