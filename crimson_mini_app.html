@@ -1643,22 +1643,33 @@
       if (!entries.length) { container.innerHTML = `<div class="lane-empty">Ничего не найдено</div>`; return; }
 
       if (activeDrawer === "models") {
-        const sortedAsc = [...entries].sort((a, b) => (a.floor_ton ?? 0) - (b.floor_ton ?? 0));
-        const len = sortedAsc.length;
-        const cutLow = Math.max(1, Math.floor(len * 0.35));
-        const cutMid = Math.max(cutLow, Math.floor(len * 0.75));
+        const priced = entries.filter(x => x.floor_ton != null && !isNaN(Number(x.floor_ton)) && Number(x.floor_ton) > 0);
+        const unpriced = entries.filter(x => !(x.floor_ton != null && !isNaN(Number(x.floor_ton)) && Number(x.floor_ton) > 0));
+
+        const sortedPricedAsc = [...priced].sort((a, b) => Number(a.floor_ton) - Number(b.floor_ton));
+        const len = sortedPricedAsc.length;
+        const cutLow = len ? Math.max(1, Math.floor(len * 0.35)) : 0;
+        const cutMid = len ? Math.max(cutLow, Math.floor(len * 0.75)) : 0;
 
         let tiers = [
-          { title: "Дорогие", cls: "", items: sortedAsc.slice(cutMid) },
-          { title: "Средние", cls: "tier-mid", items: sortedAsc.slice(cutLow, cutMid) },
-          { title: "Дешёвые", cls: "tier-low", items: sortedAsc.slice(0, cutLow) },
+          { title: "Дорогие", cls: "", items: sortedPricedAsc.slice(cutMid) },
+          { title: "Средние", cls: "tier-mid", items: sortedPricedAsc.slice(cutLow, cutMid) },
+          { title: "Дешёвые", cls: "tier-low", items: sortedPricedAsc.slice(0, cutLow) },
         ];
         if (modelSortDir === "asc") tiers = tiers.reverse();
+        if (unpriced.length) {
+          tiers.push({ title: "Без цены", cls: "tier-mid", items: unpriced });
+        }
 
         container.innerHTML = tiers.filter(t => t.items.length > 0).map(tier => {
-          const ordered = [...tier.items].sort((a, b) =>
-            modelSortDir === "desc" ? (b.floor_ton ?? 0) - (a.floor_ton ?? 0) : (a.floor_ton ?? 999999) - (b.floor_ton ?? 999999)
-          );
+          const ordered = [...tier.items].sort((a, b) => {
+            const pa = Number(a.floor_ton || 0);
+            const pb = Number(b.floor_ton || 0);
+            if (!pa && !pb) return a.name.localeCompare(b.name);
+            if (!pa) return 1;
+            if (!pb) return -1;
+            return modelSortDir === "desc" ? pb - pa : pa - pb;
+          });
           const groupNames = encodeURIComponent(JSON.stringify(ordered.map(x => x.name)));
           const tilesHtml = ordered.map(it => {
             const pngSrc = it.attr_image || it.image || "";
