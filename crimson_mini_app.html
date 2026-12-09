@@ -14,14 +14,14 @@
       --crimson: #e11d48;
       --crimson-bright: #ff2a55;
       --crimson-glow: rgba(225, 29, 72, 0.35);
-      --border: rgba(255, 42, 85, 0.22);
-      --border-soft: rgba(255, 255, 255, 0.07);
+      --border: rgba(255, 42, 85, 0.24);
+      --border-soft: rgba(255, 255, 255, 0.08);
       --text-main: #f9fafb;
       --text-muted: #9f8c92;
       --green: #22c55e;
       --amber: #fbbf24;
-      --radius-lg: 18px;
-      --radius-md: 14px;
+      --radius-lg: 16px;
+      --radius-md: 12px;
       --ease: cubic-bezier(0.22, 1, 0.36, 1);
     }
 
@@ -36,7 +36,7 @@
       padding: 0;
       font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Inter, sans-serif;
       background:
-        radial-gradient(circle at 50% -5%, rgba(225, 29, 72, 0.24), transparent 52%),
+        radial-gradient(circle at 50% -5%, rgba(225, 29, 72, 0.22), transparent 50%),
         var(--bg-main);
       color: var(--text-main);
       min-height: 100vh;
@@ -44,320 +44,427 @@
     }
 
     .app {
-      max-width: 560px;
+      max-width: 580px;
       margin: 0 auto;
-      padding: 18px 14px 48px;
+      padding: 14px 12px 44px;
     }
 
     .header {
       display: flex;
       align-items: center;
       justify-content: space-between;
-      padding: 14px 16px;
+      padding: 11px 14px;
       border-radius: var(--radius-lg);
       background: linear-gradient(135deg, rgba(136, 19, 55, 0.42), rgba(19, 10, 13, 0.94));
       border: 1px solid var(--border);
-      box-shadow: 0 12px 32px rgba(0, 0, 0, 0.55);
-      margin-bottom: 10px;
-    }
-
-    .brand {
-      display: flex;
-      flex-direction: column;
-      gap: 3px;
+      margin-bottom: 8px;
     }
 
     .brand-title {
-      font-size: 16px;
+      font-size: 15px;
       font-weight: 800;
-      letter-spacing: 0.7px;
+      letter-spacing: 0.6px;
       display: flex;
       align-items: center;
-      gap: 8px;
+      gap: 7px;
     }
 
     .pulse-dot {
-      width: 9px;
-      height: 9px;
+      width: 8px;
+      height: 8px;
       border-radius: 50%;
       background: var(--crimson-bright);
-      box-shadow: 0 0 12px var(--crimson-bright);
+      box-shadow: 0 0 10px var(--crimson-bright);
       animation: pulseGlow 2s infinite ease-in-out;
     }
 
     .brand-sub {
-      font-size: 12px;
+      font-size: 11px;
       color: var(--text-muted);
+      margin-top: 2px;
     }
 
-    .badge-live {
-      padding: 5px 10px;
+    .rate-pill {
+      padding: 5px 9px;
       border-radius: 999px;
       font-size: 11px;
       font-weight: 800;
-      letter-spacing: 0.5px;
-      color: #ffd6df;
-      background: rgba(225, 29, 72, 0.22);
-      border: 1px solid rgba(255, 42, 85, 0.5);
-    }
-
-    .rates-bar {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 8px;
-      padding: 8px 12px;
-      margin-bottom: 10px;
-      border-radius: 12px;
-      background: rgba(255, 42, 85, 0.08);
-      border: 1px solid var(--border-soft);
-      font-size: 11px;
-      font-weight: 700;
-      color: #e9d5db;
-    }
-
-    .rates-bar span strong {
-      color: var(--amber);
-    }
-
-    .stats-grid {
-      display: grid;
-      grid-template-columns: repeat(3, 1fr);
-      gap: 8px;
-      margin-bottom: 12px;
-    }
-
-    .stat-card {
-      background: var(--bg-card);
-      border: 1px solid var(--border-soft);
-      border-radius: var(--radius-md);
-      padding: 10px 8px;
-      text-align: center;
-    }
-
-    .stat-val {
-      font-size: 16px;
-      font-weight: 800;
-      color: #ff4d73;
-      margin-bottom: 2px;
-    }
-
-    .stat-lbl {
-      font-size: 11px;
-      color: var(--text-muted);
+      color: #fde68a;
+      background: rgba(225, 29, 72, 0.18);
+      border: 1px solid rgba(255, 42, 85, 0.4);
+      white-space: nowrap;
     }
 
     .tabs {
       display: grid;
       grid-template-columns: repeat(3, 1fr);
-      gap: 6px;
+      gap: 5px;
       background: #10080b;
-      padding: 5px;
-      border-radius: var(--radius-lg);
+      padding: 4px;
+      border-radius: var(--radius-md);
       border: 1px solid var(--border);
-      margin-bottom: 14px;
+      margin-bottom: 10px;
     }
 
     .tab-btn {
       border: none;
       background: transparent;
       color: var(--text-muted);
-      font-size: 13px;
+      font-size: 12px;
       font-weight: 700;
-      padding: 11px 6px;
-      border-radius: var(--radius-md);
+      padding: 9px 6px;
+      border-radius: 9px;
       cursor: pointer;
-      transition: all 0.22s var(--ease);
+      transition: all 0.2s var(--ease);
     }
 
     .tab-btn.active {
       color: #fff;
       background: linear-gradient(135deg, var(--crimson), #9f1239);
-      box-shadow: 0 6px 18px var(--crimson-glow);
+      box-shadow: 0 4px 14px var(--crimson-glow);
     }
 
-    .screen {
-      display: none;
-    }
+    .screen { display: none; }
+    .screen.active { display: block; animation: fadeIn 0.22s var(--ease) forwards; }
 
-    .screen.active {
-      display: block;
-      animation: fadeIn 0.28s var(--ease) forwards;
-    }
-
-    .filters-card {
-      background: var(--bg-card);
-      border: 1px solid var(--border);
-      border-radius: var(--radius-lg);
-      padding: 12px;
-      margin-bottom: 14px;
-    }
-
-    .filters-grid {
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 8px;
+    /* Верхняя полоса коллекции как на референсе */
+    .col-nav-row {
+      display: flex;
+      align-items: center;
+      gap: 6px;
       margin-bottom: 8px;
     }
 
-    .field-label {
-      font-size: 11px;
-      font-weight: 700;
-      color: var(--text-muted);
-      margin-bottom: 5px;
-      display: block;
-      text-transform: uppercase;
-      letter-spacing: 0.4px;
-    }
-
-    .select-input,
-    .search-input {
-      width: 100%;
-      min-height: 40px;
-      padding: 8px 12px;
-      border-radius: 12px;
+    .icon-btn {
+      width: 38px;
+      height: 38px;
+      flex-shrink: 0;
+      border-radius: 11px;
       border: 1px solid var(--border);
-      background: #0c0608;
-      color: var(--text-main);
-      font-size: 13px;
-      font-weight: 600;
-      outline: none;
-    }
-
-    .select-input:focus,
-    .search-input:focus {
-      border-color: var(--crimson-bright);
-      box-shadow: 0 0 0 3px rgba(225, 29, 72, 0.16);
-    }
-
-    .btn-row {
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 8px;
-      margin-top: 8px;
-    }
-
-    .btn {
-      width: 100%;
-      min-height: 42px;
-      border: none;
-      border-radius: 12px;
-      font-size: 13px;
-      font-weight: 700;
+      background: var(--bg-card);
+      color: #fff;
+      font-size: 16px;
+      font-weight: 800;
       cursor: pointer;
       display: flex;
       align-items: center;
       justify-content: center;
-      gap: 6px;
-      padding: 10px 12px;
-      transition: transform 0.16s var(--ease), opacity 0.2s ease;
     }
 
-    .btn:active {
-      transform: scale(0.97);
+    .icon-btn:active { transform: scale(0.93); }
+
+    .col-select-wrap {
+      flex: 1;
+      position: relative;
     }
 
-    .btn-primary {
-      background: linear-gradient(135deg, var(--crimson-bright), #be123c);
-      color: #fff;
-      box-shadow: 0 6px 20px var(--crimson-glow);
-    }
-
-    .btn-ghost {
-      background: var(--bg-elevated);
-      color: var(--text-main);
+    .col-select {
+      width: 100%;
+      height: 38px;
+      padding: 0 12px;
+      border-radius: 11px;
       border: 1px solid var(--border);
+      background: var(--bg-card);
+      color: #fff;
+      font-size: 13px;
+      font-weight: 800;
+      outline: none;
+      text-align: center;
+    }
+
+    .col-search-input {
+      width: 100%;
+      height: 36px;
+      padding: 0 12px;
+      border-radius: 11px;
+      border: 1px solid var(--border-soft);
+      background: #0d0709;
+      color: #fff;
+      font-size: 12px;
+      font-weight: 600;
+      outline: none;
+      margin-bottom: 8px;
+    }
+
+    .col-search-input:focus {
+      border-color: var(--crimson-bright);
+    }
+
+    /* Блок "Выбрано" */
+    .selected-box {
+      background: var(--bg-card);
+      border: 1px solid var(--border-soft);
+      border-radius: var(--radius-md);
+      padding: 8px 10px;
+      margin-bottom: 8px;
+      display: none;
+    }
+
+    .selected-box.has-items { display: block; }
+
+    .selected-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      font-size: 11px;
+      font-weight: 700;
+      margin-bottom: 6px;
+    }
+
+    .clear-link {
+      color: #ff4d73;
+      cursor: pointer;
+      font-weight: 800;
+    }
+
+    .selected-chips {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+    }
+
+    .sel-chip {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      padding: 4px 8px;
+      border-radius: 8px;
+      background: rgba(225, 29, 72, 0.16);
+      border: 1px solid rgba(255, 42, 85, 0.4);
+      font-size: 11px;
+      font-weight: 700;
+      color: #fff;
+      cursor: pointer;
+    }
+
+    /* 3 кнопки-фильтра: Модели / Фоны / Узоры */
+    .filter-pills {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 6px;
+      margin-bottom: 8px;
+    }
+
+    .filter-pill {
+      height: 36px;
+      padding: 0 8px;
+      border-radius: 10px;
+      border: 1px solid var(--border-soft);
+      background: var(--bg-card);
+      color: #e5dce0;
+      font-size: 12px;
+      font-weight: 700;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      transition: border-color 0.18s ease, background 0.18s ease;
+    }
+
+    .filter-pill.open,
+    .filter-pill.has-sel {
+      border-color: var(--crimson-bright);
+      background: rgba(225, 29, 72, 0.16);
+      color: #fff;
+    }
+
+    /* Раскрывающаяся панель атрибутов с группировкой по редкости */
+    .attr-drawer {
+      background: #0f070a;
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      padding: 10px;
+      margin-bottom: 10px;
+      display: none;
+    }
+
+    .attr-drawer.open { display: block; animation: fadeIn 0.2s var(--ease); }
+
+    .attr-search {
+      width: 100%;
+      height: 34px;
+      padding: 0 11px;
+      border-radius: 10px;
+      border: 1px solid var(--border-soft);
+      background: #170b0f;
+      color: #fff;
+      font-size: 12px;
+      outline: none;
+      margin-bottom: 8px;
+    }
+
+    .attr-groups-scroll {
+      max-height: 290px;
+      overflow-y: auto;
+      padding-right: 2px;
+      scrollbar-width: thin;
+      scrollbar-color: rgba(225, 29, 72, 0.5) transparent;
+    }
+
+    .rarity-group {
+      margin-bottom: 10px;
+    }
+
+    .rarity-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      font-size: 11px;
+      color: var(--text-muted);
+      margin-bottom: 6px;
+      padding: 0 2px;
+    }
+
+    .rarity-head strong { color: #fff; }
+
+    .select-all-btn {
+      color: #ff4d73;
+      font-weight: 700;
+      cursor: pointer;
+      margin-left: 8px;
+    }
+
+    .attr-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 6px;
+    }
+
+    .attr-tile {
+      position: relative;
+      background: #170b10;
+      border: 1px solid var(--border-soft);
+      border-radius: 10px;
+      padding: 6px 4px;
+      text-align: center;
+      cursor: pointer;
+      transition: border-color 0.15s ease, transform 0.12s ease, background 0.15s ease;
+    }
+
+    .attr-tile.selected {
+      border-color: var(--crimson-bright);
+      background: rgba(225, 29, 72, 0.22);
+      box-shadow: 0 0 10px rgba(225, 29, 72, 0.28);
+    }
+
+    .attr-tile:active { transform: scale(0.95); }
+
+    .attr-count {
+      position: absolute;
+      top: 4px;
+      right: 4px;
+      min-width: 18px;
+      height: 16px;
+      padding: 0 4px;
+      border-radius: 999px;
+      background: #e11d48;
+      color: #fff;
+      font-size: 9px;
+      font-weight: 800;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .attr-img-box {
+      width: 42px;
+      height: 42px;
+      margin: 2px auto 4px;
+      border-radius: 8px;
+      overflow: hidden;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      background: rgba(255, 255, 255, 0.03);
+    }
+
+    .attr-img-box img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+
+    .attr-name {
+      font-size: 10px;
+      font-weight: 700;
+      color: #fff;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .attr-price {
+      font-size: 9px;
+      font-weight: 700;
+      color: #ff6b8b;
+      margin-top: 2px;
     }
 
     /* 4 Линейки маркетов */
     .market-lanes {
       display: flex;
       flex-direction: column;
-      gap: 12px;
+      gap: 10px;
     }
 
     .market-lane {
       background: linear-gradient(180deg, var(--bg-card-2), var(--bg-card));
       border: 1px solid var(--border-soft);
       border-radius: var(--radius-lg);
-      padding: 12px;
+      padding: 10px;
       overflow: hidden;
     }
 
     .market-lane.active-market {
       border-color: var(--border);
-      box-shadow: 0 8px 24px rgba(0, 0, 0, 0.35);
     }
 
     .lane-header {
       display: flex;
       align-items: center;
       justify-content: space-between;
-      gap: 8px;
-      margin-bottom: 10px;
+      margin-bottom: 8px;
     }
 
     .lane-title {
       display: flex;
       align-items: center;
-      gap: 8px;
-      font-size: 14px;
+      gap: 7px;
+      font-size: 13px;
       font-weight: 800;
     }
 
     .lane-controls {
       display: flex;
       align-items: center;
-      gap: 6px;
+      gap: 5px;
     }
 
     .scroll-btn {
-      width: 28px;
-      height: 28px;
-      border-radius: 8px;
+      width: 24px;
+      height: 24px;
+      border-radius: 7px;
       border: 1px solid var(--border);
       background: #1a0b10;
       color: #fff;
-      font-size: 16px;
+      font-size: 14px;
       font-weight: 800;
-      line-height: 1;
       cursor: pointer;
       display: flex;
       align-items: center;
       justify-content: center;
-      transition: background 0.18s ease, transform 0.14s ease;
     }
 
-    .scroll-btn:hover {
-      background: rgba(225, 29, 72, 0.35);
-    }
-
-    .scroll-btn:active {
-      transform: scale(0.9);
-    }
-
-    .lane-dot {
-      width: 8px;
-      height: 8px;
-      border-radius: 50%;
-    }
-
-    .lane-dot.online {
-      background: var(--green);
-      box-shadow: 0 0 10px rgba(34, 197, 94, 0.7);
-    }
-
-    .lane-dot.offline {
-      background: #6b5b60;
-    }
+    .lane-dot { width: 7px; height: 7px; border-radius: 50%; }
+    .lane-dot.online { background: var(--green); box-shadow: 0 0 8px rgba(34, 197, 94, 0.7); }
+    .lane-dot.offline { background: #6b5b60; }
 
     .lane-badge {
       font-size: 10px;
       font-weight: 800;
-      padding: 4px 8px;
+      padding: 3px 7px;
       border-radius: 999px;
       text-transform: uppercase;
-      letter-spacing: 0.4px;
     }
 
     .lane-badge.live {
@@ -372,65 +479,44 @@
       border: 1px solid rgba(255, 255, 255, 0.1);
     }
 
-    /* Горизонтальная линейка гифтов */
+    /* Компактная горизонтальная линейка гифтов */
     .gifts-strip {
       display: flex;
-      gap: 10px;
+      gap: 7px;
       overflow-x: auto;
-      padding-bottom: 8px;
+      padding-bottom: 6px;
       scroll-behavior: smooth;
       cursor: grab;
       scrollbar-width: thin;
-      scrollbar-color: rgba(225, 29, 72, 0.55) rgba(255, 255, 255, 0.04);
+      scrollbar-color: rgba(225, 29, 72, 0.5) rgba(255, 255, 255, 0.04);
     }
 
-    .gifts-strip.dragging {
-      cursor: grabbing;
-      scroll-behavior: auto;
-    }
-
-    .gifts-strip::-webkit-scrollbar {
-      height: 5px;
-    }
-
-    .gifts-strip::-webkit-scrollbar-track {
-      background: rgba(255, 255, 255, 0.04);
-      border-radius: 999px;
-    }
-
-    .gifts-strip::-webkit-scrollbar-thumb {
-      background: rgba(225, 29, 72, 0.55);
-      border-radius: 999px;
-    }
+    .gifts-strip.dragging { cursor: grabbing; scroll-behavior: auto; }
+    .gifts-strip::-webkit-scrollbar { height: 4px; }
+    .gifts-strip::-webkit-scrollbar-thumb { background: rgba(225, 29, 72, 0.5); border-radius: 999px; }
 
     .gift-card {
-      flex: 0 0 162px;
+      flex: 0 0 112px;
       background: #0d0609;
       border: 1px solid var(--border);
-      border-radius: 15px;
-      padding: 9px;
+      border-radius: 12px;
+      padding: 6px;
       display: flex;
       flex-direction: column;
       justify-content: space-between;
-      gap: 7px;
+      gap: 5px;
       cursor: pointer;
-      transition: transform 0.18s var(--ease), border-color 0.2s ease;
+      transition: transform 0.15s var(--ease), border-color 0.18s ease;
     }
 
-    .gift-card:hover {
-      border-color: rgba(255, 42, 85, 0.6);
-    }
-
-    .gift-card:active {
-      transform: scale(0.97);
-    }
+    .gift-card:active { transform: scale(0.96); border-color: var(--crimson-bright); }
 
     .gift-thumb {
       width: 100%;
       aspect-ratio: 1 / 1;
-      border-radius: 11px;
+      border-radius: 8px;
       background: radial-gradient(circle at 50% 35%, rgba(225, 29, 72, 0.16), rgba(255, 255, 255, 0.03));
-      border: 1px solid rgba(255, 255, 255, 0.08);
+      border: 1px solid rgba(255, 255, 255, 0.07);
       display: flex;
       align-items: center;
       justify-content: center;
@@ -438,91 +524,62 @@
       position: relative;
     }
 
-    .gift-thumb img {
-      width: 100%;
-      height: 100%;
-      display: block;
-      pointer-events: none;
-    }
+    .gift-thumb img { width: 100%; height: 100%; display: block; pointer-events: none; }
+    .gift-thumb img.real-nft { object-fit: cover; }
+    .gift-thumb img.plain-attr { object-fit: contain; padding: 6px; }
 
-    .gift-thumb img.real-nft {
-      object-fit: cover;
-      padding: 0;
-    }
-
-    .gift-thumb img.plain-attr {
-      object-fit: contain;
-      padding: 8px;
-    }
-
-    .gift-thumb-placeholder {
-      font-size: 26px;
-      opacity: 0.35;
-    }
-
-    .gift-col {
-      font-size: 10px;
-      color: var(--text-muted);
-      white-space: nowrap;
-      overflow: hidden;
-      text-overflow: ellipsis;
+    .gift-rarity-tag {
+      position: absolute;
+      top: 4px;
+      left: 4px;
+      font-size: 9px;
+      font-weight: 800;
+      padding: 1px 5px;
+      border-radius: 6px;
+      background: rgba(8, 5, 6, 0.78);
+      color: #ffd6df;
     }
 
     .gift-model {
-      font-size: 13px;
+      font-size: 11px;
       font-weight: 800;
       color: #fff;
-      line-height: 1.2;
-      display: -webkit-box;
-      -webkit-line-clamp: 2;
-      -webkit-box-orient: vertical;
-      overflow: hidden;
-      min-height: 30px;
-    }
-
-    .gift-meta {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      font-size: 10px;
-      color: var(--text-muted);
-    }
-
-    .price-box {
-      background: rgba(225, 29, 72, 0.13);
-      border: 1px solid rgba(225, 29, 72, 0.32);
-      border-radius: 10px;
-      padding: 6px 7px;
-      display: flex;
-      flex-direction: column;
-      gap: 2px;
-      text-align: center;
-    }
-
-    .price-ton {
-      font-size: 14px;
-      font-weight: 800;
-      color: #ff4d73;
-    }
-
-    .price-gram-rub {
-      font-size: 10px;
-      font-weight: 700;
-      color: #fde68a;
-      line-height: 1.25;
       white-space: nowrap;
       overflow: hidden;
       text-overflow: ellipsis;
+    }
+
+    .price-box {
+      background: rgba(225, 29, 72, 0.14);
+      border: 1px solid rgba(225, 29, 72, 0.32);
+      border-radius: 8px;
+      padding: 4px 5px;
+      text-align: center;
+    }
+
+    .price-gram {
+      font-size: 11px;
+      font-weight: 800;
+      color: #ff4d73;
+      line-height: 1.15;
+    }
+
+    .price-rub {
+      font-size: 10px;
+      font-weight: 700;
+      color: #fde68a;
+      line-height: 1.15;
+      margin-top: 1px;
     }
 
     .lane-empty {
       width: 100%;
-      padding: 16px 12px;
-      border-radius: 12px;
+      padding: 12px 10px;
+      border-radius: 10px;
       background: rgba(255, 255, 255, 0.02);
       border: 1px dashed rgba(255, 255, 255, 0.1);
       color: var(--text-muted);
-      font-size: 12px;
+      font-size: 11px;
       text-align: center;
     }
 
@@ -530,137 +587,73 @@
       background: var(--bg-card);
       border: 1px solid var(--border);
       border-radius: var(--radius-lg);
-      padding: 14px;
-      margin-bottom: 12px;
-    }
-
-    .card-title {
-      font-size: 14px;
-      font-weight: 800;
+      padding: 12px;
       margin-bottom: 10px;
     }
+
+    .card-title { font-size: 13px; font-weight: 800; margin-bottom: 10px; }
+
+    .btn {
+      width: 100%;
+      min-height: 40px;
+      border: none;
+      border-radius: 11px;
+      font-size: 12px;
+      font-weight: 700;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      padding: 9px 12px;
+    }
+
+    .btn-primary { background: linear-gradient(135deg, var(--crimson-bright), #be123c); color: #fff; }
+    .btn-ghost { background: var(--bg-elevated); color: #fff; border: 1px solid var(--border); }
 
     .switch-row {
       display: flex;
       align-items: center;
       justify-content: space-between;
-      padding: 12px 0;
+      padding: 10px 0;
       border-bottom: 1px solid rgba(255, 255, 255, 0.06);
     }
 
-    .switch-row:last-child {
-      border-bottom: none;
-    }
+    .switch-row:last-child { border-bottom: none; }
 
-    .switch {
-      position: relative;
-      width: 48px;
-      height: 26px;
-      flex-shrink: 0;
-    }
-
-    .switch input {
-      opacity: 0;
-      width: 0;
-      height: 0;
-    }
-
+    .switch { position: relative; width: 46px; height: 24px; flex-shrink: 0; }
+    .switch input { opacity: 0; width: 0; height: 0; }
     .slider {
-      position: absolute;
-      inset: 0;
-      background: #2a141b;
-      border: 1px solid var(--border);
-      border-radius: 999px;
-      cursor: pointer;
-      transition: 0.25s var(--ease);
+      position: absolute; inset: 0; background: #2a141b; border: 1px solid var(--border);
+      border-radius: 999px; cursor: pointer; transition: 0.22s var(--ease);
     }
-
     .slider:before {
-      content: "";
-      position: absolute;
-      width: 20px;
-      height: 20px;
-      left: 2px;
-      top: 2px;
-      border-radius: 50%;
-      background: #e5e7eb;
-      transition: 0.25s var(--ease);
+      content: ""; position: absolute; width: 18px; height: 18px; left: 2px; top: 2px;
+      border-radius: 50%; background: #e5e7eb; transition: 0.22s var(--ease);
     }
-
-    input:checked + .slider {
-      background: linear-gradient(135deg, var(--crimson-bright), #9f1239);
-      border-color: var(--crimson-bright);
-    }
-
-    input:checked + .slider:before {
-      transform: translateX(22px);
-      background: #fff;
-    }
+    input:checked + .slider { background: linear-gradient(135deg, var(--crimson-bright), #9f1239); }
+    input:checked + .slider:before { transform: translateX(22px); background: #fff; }
 
     .toast {
-      position: fixed;
-      bottom: 18px;
-      left: 50%;
-      transform: translate(-50%, 16px);
-      background: #1d0a10;
-      color: #fff;
-      border: 1px solid var(--crimson-bright);
-      box-shadow: 0 10px 30px rgba(0, 0, 0, 0.75);
-      padding: 10px 16px;
-      border-radius: 999px;
-      font-size: 12px;
-      font-weight: 700;
-      opacity: 0;
-      pointer-events: none;
-      transition: opacity 0.22s ease, transform 0.26s var(--ease);
-      z-index: 99;
-      white-space: nowrap;
+      position: fixed; bottom: 16px; left: 50%; transform: translate(-50%, 16px);
+      background: #1d0a10; color: #fff; border: 1px solid var(--crimson-bright);
+      padding: 9px 14px; border-radius: 999px; font-size: 12px; font-weight: 700;
+      opacity: 0; pointer-events: none; transition: 0.22s var(--ease); z-index: 99;
     }
+    .toast.show { opacity: 1; transform: translate(-50%, 0); }
 
-    .toast.show {
-      opacity: 1;
-      transform: translate(-50%, 0);
-    }
-
-    @keyframes fadeIn {
-      from { opacity: 0; transform: translateY(8px); }
-      to { opacity: 1; transform: translateY(0); }
-    }
-
-    @keyframes pulseGlow {
-      0%, 100% { transform: scale(1); opacity: 1; }
-      50% { transform: scale(1.25); opacity: 0.7; }
-    }
+    @keyframes fadeIn { from { opacity: 0; transform: translateY(6px); } to { opacity: 1; transform: translateY(0); } }
+    @keyframes pulseGlow { 0%, 100% { transform: scale(1); opacity: 1; } 50% { transform: scale(1.25); opacity: 0.7; } }
   </style>
 </head>
 <body>
   <div class="app">
     <div class="header">
-      <div class="brand">
+      <div>
         <div class="brand-title"><span class="pulse-dot"></span>CRIMSON CONTROL</div>
         <div class="brand-sub" id="userLabel">KiPaRA • NFT Hub</div>
       </div>
-      <div class="badge-live">LIVE</div>
-    </div>
-
-    <div class="rates-bar" id="ratesBar">
-      <span>⚡ GRAM: <strong id="rateGramRub">—</strong></span>
-      <span>💎 TON: <strong id="rateTonRub">—</strong></span>
-    </div>
-
-    <div class="stats-grid">
-      <div class="stat-card">
-        <div class="stat-val" id="lotsCount">—</div>
-        <div class="stat-lbl">Лотов в кеше</div>
-      </div>
-      <div class="stat-card">
-        <div class="stat-val" id="threadsCount">3</div>
-        <div class="stat-lbl">Потоков</div>
-      </div>
-      <div class="stat-card">
-        <div class="stat-val" id="arStatus">OFF</div>
-        <div class="stat-lbl">Автоответ</div>
-      </div>
+      <div class="rate-pill" id="rateGramRub">💎 1 GRAM = — ₽</div>
     </div>
 
     <div class="tabs">
@@ -670,33 +663,54 @@
     </div>
 
     <div id="screen-floors" class="screen active">
-      <div class="filters-card">
-        <div class="filters-grid">
-          <div>
-            <label class="field-label" for="collectionSelect">Коллекция</label>
-            <select class="select-input" id="collectionSelect" onchange="onCollectionChange()"></select>
-          </div>
-          <div>
-            <label class="field-label" for="modelSelect">Модель</label>
-            <select class="select-input" id="modelSelect" onchange="renderAllLanes()"></select>
-          </div>
+      <!-- Поиск и выбор коллекции -->
+      <input class="col-search-input" id="colSearchInput" type="text" placeholder="🔍 Поиск коллекции (Timeless Book, Plush Pepes...)" oninput="filterCollectionsDropdown()" />
+
+      <div class="col-nav-row">
+        <button class="icon-btn" type="button" onclick="stepCollection(-1)">←</button>
+        <div class="col-select-wrap">
+          <select class="col-select" id="collectionSelect" onchange="onCollectionChange()"></select>
         </div>
-        <input class="search-input" id="modelSearch" type="text" placeholder="Быстрый поиск модели (например Milano)..." oninput="renderAllLanes()" />
-        <div class="btn-row">
-          <button class="btn btn-primary" onclick="sendAction('scan_floors', { market: 'ALL' })">🔄 Обновить в боте</button>
-          <button class="btn btn-ghost" onclick="sendAction('open_floors_menu', {})">📋 Открыть в боте</button>
-        </div>
+        <button class="icon-btn" type="button" onclick="stepCollection(1)">→</button>
       </div>
 
+      <!-- Выбранные фильтры -->
+      <div class="selected-box" id="selectedBox">
+        <div class="selected-head">
+          <span>Выбрано</span>
+          <span class="clear-link" onclick="clearAllFilters()">Очистить выбор</span>
+        </div>
+        <div class="selected-chips" id="selectedChips"></div>
+      </div>
+
+      <!-- 3 фильтра: Модели / Фоны / Узоры -->
+      <div class="filter-pills">
+        <button class="filter-pill" id="pill-models" type="button" onclick="toggleDrawer('models')">
+          <span id="lbl-models">Все модели</span><span>▾</span>
+        </button>
+        <button class="filter-pill" id="pill-backdrops" type="button" onclick="toggleDrawer('backdrops')">
+          <span id="lbl-backdrops">Все фоны</span><span>▾</span>
+        </button>
+        <button class="filter-pill" id="pill-symbols" type="button" onclick="toggleDrawer('symbols')">
+          <span id="lbl-symbols">Все узоры</span><span>▾</span>
+        </button>
+      </div>
+
+      <!-- Раскрывающаяся панель с редкостями и ценами -->
+      <div class="attr-drawer" id="attrDrawer">
+        <input class="attr-search" id="attrSearch" type="text" placeholder="🔍 Поиск по названию..." oninput="renderAttrDrawer()" />
+        <div class="attr-groups-scroll" id="attrGroupsContainer"></div>
+      </div>
+
+      <!-- 4 Линейки маркетов -->
       <div class="market-lanes">
-        <!-- 1. Marketapp (LIVE) -->
         <div class="market-lane active-market">
           <div class="lane-header">
             <div class="lane-title"><span class="lane-dot online"></span>Marketapp</div>
             <div class="lane-controls">
               <span class="lane-badge live" id="marketappCount">LIVE</span>
-              <button class="scroll-btn" type="button" onclick="scrollLane('lane-marketapp', -1)" title="Влево">‹</button>
-              <button class="scroll-btn" type="button" onclick="scrollLane('lane-marketapp', 1)" title="Вправо">›</button>
+              <button class="scroll-btn" type="button" onclick="scrollLane('lane-marketapp', -1)">‹</button>
+              <button class="scroll-btn" type="button" onclick="scrollLane('lane-marketapp', 1)">›</button>
             </div>
           </div>
           <div class="gifts-strip" id="lane-marketapp">
@@ -704,37 +718,28 @@
           </div>
         </div>
 
-        <!-- 2. MRKT -->
         <div class="market-lane">
           <div class="lane-header">
             <div class="lane-title"><span class="lane-dot offline"></span>MRKT</div>
             <span class="lane-badge soon">Скоро</span>
           </div>
-          <div class="gifts-strip" id="lane-mrkt">
-            <div class="lane-empty">Подключим MRKT — здесь в линейку появятся лоты выбранной модели</div>
-          </div>
+          <div class="gifts-strip"><div class="lane-empty">MRKT — скоро подключим</div></div>
         </div>
 
-        <!-- 3. Portals -->
         <div class="market-lane">
           <div class="lane-header">
             <div class="lane-title"><span class="lane-dot offline"></span>Portals</div>
             <span class="lane-badge soon">Скоро</span>
           </div>
-          <div class="gifts-strip" id="lane-portals">
-            <div class="lane-empty">Подключим Portals — здесь в линейку появятся лоты выбранной модели</div>
-          </div>
+          <div class="gifts-strip"><div class="lane-empty">Portals — скоро подключим</div></div>
         </div>
 
-        <!-- 4. Telegram -->
         <div class="market-lane">
           <div class="lane-header">
             <div class="lane-title"><span class="lane-dot offline"></span>Telegram Market</div>
             <span class="lane-badge soon">Скоро</span>
           </div>
-          <div class="gifts-strip" id="lane-telegram">
-            <div class="lane-empty">Подключим Маркет ТГ — здесь в линейку появятся лоты выбранной модели</div>
-          </div>
+          <div class="gifts-strip"><div class="lane-empty">Маркет ТГ — скоро подключим</div></div>
         </div>
       </div>
     </div>
@@ -742,8 +747,10 @@
     <div id="screen-actions" class="screen">
       <div class="card">
         <div class="card-title">🚀 Быстрый запуск в боте</div>
-        <div style="display:flex; flex-direction:column; gap:10px;">
-          <button class="btn btn-primary" onclick="sendAction('open_missing_nft', {})">🆕 Выставить отсутствующие NFT</button>
+        <div style="display:flex; flex-direction:column; gap:8px;">
+          <button class="btn btn-primary" onclick="sendAction('scan_floors', { market: 'ALL' })">🔄 Обновить флуры в боте</button>
+          <button class="btn btn-ghost" onclick="sendAction('open_floors_menu', {})">📋 Открыть флуры в боте</button>
+          <button class="btn btn-ghost" onclick="sendAction('open_missing_nft', {})">🆕 Выставить отсутствующие NFT</button>
           <button class="btn btn-ghost" onclick="sendAction('open_mass_preview', {})">🖼 Авто-смена превью</button>
           <button class="btn btn-ghost" onclick="sendAction('open_lots_menu', {})">📦 Категории и лоты</button>
           <button class="btn btn-ghost" onclick="sendAction('check_chats_now', {})">💬 Проверить чаты сейчас</button>
@@ -774,7 +781,7 @@
             <span class="slider"></span>
           </label>
         </div>
-        <div style="margin-top:12px;">
+        <div style="margin-top:10px;">
           <button class="btn btn-primary" onclick="syncSettings()">💾 Сохранить в бот</button>
         </div>
       </div>
@@ -784,7 +791,6 @@
   <div class="toast" id="toast"></div>
 
   <script>
-    const GRAM_JETTON = "EQC47093oX5Xhb0xuk2lCr2RhS8rj-vul61u4W2UH5ORmG_O";
     const tg = window.Telegram && window.Telegram.WebApp ? window.Telegram.WebApp : null;
     if (tg) {
       tg.ready();
@@ -794,15 +800,14 @@
     }
 
     const params = new URLSearchParams(window.location.search);
-    document.getElementById("lotsCount").textContent = Number(params.get("lots") || 0);
-    document.getElementById("threadsCount").textContent = Number(params.get("threads") || 3);
-    const initAr = params.get("ar") === "1";
-    document.getElementById("arStatus").textContent = initAr ? "ON" : "OFF";
-    document.getElementById("userLabel").textContent = `${params.get("user") || "KiPaRA"} • NFT Hub`;
-    document.getElementById("optAr").checked = initAr;
+    document.getElementById("userLabel").textContent = `${params.get("user") || "KiPaRA"} • Лотов: ${Number(params.get("lots") || 0)}`;
+    document.getElementById("optAr").checked = params.get("ar") === "1";
 
     let floorsData = {};
-    let liveRates = { ton_rub: 0, gram_rub: 0, gram_ton: 0 };
+    let allCollectionNames = [];
+    let gramRubRate = 0;
+    let activeDrawer = null; // 'models' | 'backdrops' | 'symbols' | null
+    let selected = { models: new Set(), backdrops: new Set(), symbols: new Set() };
     let didDrag = false;
 
     function fmtNum(n) {
@@ -835,15 +840,12 @@
 
     function scrollLane(id, dir) {
       const el = document.getElementById(id);
-      if (!el) return;
-      el.scrollBy({ left: dir * 340, behavior: "smooth" });
+      if (el) el.scrollBy({ left: dir * 320, behavior: "smooth" });
     }
 
     function setupStripInteractions(stripId) {
       const el = document.getElementById(stripId);
       if (!el) return;
-
-      // Горизонтальная прокрутка колёсиком мыши
       el.addEventListener("wheel", (e) => {
         if (Math.abs(e.deltaY) > Math.abs(e.deltaX)) {
           e.preventDefault();
@@ -851,81 +853,48 @@
         }
       }, { passive: false });
 
-      // Перетаскивание мышкой влево/вправо
-      let isDown = false;
-      let startX = 0;
-      let startScroll = 0;
-
+      let isDown = false, startX = 0, startScroll = 0;
       el.addEventListener("mousedown", (e) => {
-        isDown = true;
-        didDrag = false;
-        startX = e.pageX;
-        startScroll = el.scrollLeft;
+        isDown = true; didDrag = false; startX = e.pageX; startScroll = el.scrollLeft;
         el.classList.add("dragging");
       });
-
       window.addEventListener("mousemove", (e) => {
         if (!isDown) return;
         const dx = e.pageX - startX;
         if (Math.abs(dx) > 6) didDrag = true;
         el.scrollLeft = startScroll - dx;
       });
-
       window.addEventListener("mouseup", () => {
         if (!isDown) return;
-        isDown = false;
-        el.classList.remove("dragging");
+        isDown = false; el.classList.remove("dragging");
         setTimeout(() => { didDrag = false; }, 50);
       });
     }
 
     function openExternal(url, title) {
       if (didDrag) return;
-      if (!url) {
-        showToast(title);
-        return;
-      }
-      if (tg && tg.openLink) {
-        tg.openLink(url);
-      } else {
-        window.open(url, "_blank");
-      }
+      if (!url) { showToast(title); return; }
+      if (tg && tg.openLink) tg.openLink(url);
+      else window.open(url, "_blank");
     }
 
-    function updateRatesBar() {
-      const gramEl = document.getElementById("rateGramRub");
-      const tonEl = document.getElementById("rateTonRub");
-      gramEl.textContent = liveRates.gram_rub > 0 ? `${liveRates.gram_rub.toFixed(4)} ₽` : "—";
-      tonEl.textContent = liveRates.ton_rub > 0 ? `${liveRates.ton_rub.toFixed(1)} ₽` : "—";
+    function updateRateBadge() {
+      const el = document.getElementById("rateGramRub");
+      el.textContent = gramRubRate > 0 ? `💎 1 GRAM = ${gramRubRate.toFixed(1)} ₽` : "💎 1 GRAM = — ₽";
     }
 
-    async function fetchLiveRates() {
+    async function fetchLiveGramRate() {
       try {
-        const resp = await fetch(`https://tonapi.io/v2/rates?tokens=ton,${GRAM_JETTON}&currencies=rub,ton`);
+        const resp = await fetch("https://tonapi.io/v2/rates?tokens=ton&currencies=rub");
         if (!resp.ok) return;
         const json = await resp.json();
-        const rates = json.rates || {};
-        const tonPrices = (rates.TON && rates.TON.prices) ? rates.TON.prices : {};
-        let gramPrices = {};
-        for (const [k, v] of Object.entries(rates)) {
-          if (k.toUpperCase() !== "TON") {
-            gramPrices = (v && v.prices) ? v.prices : {};
-            break;
-          }
-        }
-        const tonRub = Number(tonPrices.RUB || 0);
-        const gramRub = Number(gramPrices.RUB || 0);
-        let gramTon = Number(gramPrices.TON || 0);
-        if (!gramTon && tonRub > 0 && gramRub > 0) gramTon = gramRub / tonRub;
-
-        if (tonRub > 0 || gramRub > 0) {
-          liveRates = { ton_rub: tonRub, gram_rub: gramRub, gram_ton: gramTon };
-          updateRatesBar();
+        const rub = Number(json?.rates?.TON?.prices?.RUB || 0);
+        if (rub > 0) {
+          gramRubRate = rub;
+          updateRateBadge();
           renderAllLanes();
         }
-      } catch (e) {
-        // Оставляем курсы из floors_cache.json
-      }
+      } catch (e) {}
     }
 
     async function loadFloorsCache() {
@@ -933,93 +902,229 @@
         const resp = await fetch(`./floors_cache.json?t=${Date.now()}`);
         if (!resp.ok) throw new Error("not found");
         floorsData = await resp.json();
-        if (floorsData._rates) {
-          liveRates = {
-            ton_rub: Number(floorsData._rates.ton_rub || 0),
-            gram_rub: Number(floorsData._rates.gram_rub || 0),
-            gram_ton: Number(floorsData._rates.gram_ton || 0),
-          };
-          updateRatesBar();
+        if (floorsData._rates && floorsData._rates.gram_rub) {
+          gramRubRate = Number(floorsData._rates.gram_rub);
+          updateRateBadge();
         }
       } catch (e) {
         floorsData = {};
       }
-      populateCollections();
-      renderAllLanes();
-      fetchLiveRates();
+      allCollectionNames = Object.keys(floorsData).filter(k => !k.startsWith("_")).sort();
+      filterCollectionsDropdown();
+      fetchLiveGramRate();
     }
 
-    function populateCollections() {
-      const colSel = document.getElementById("collectionSelect");
-      const names = Object.keys(floorsData).filter(k => !k.startsWith("_")).sort();
-      if (!names.length) {
-        colSel.innerHTML = `<option value="">Нет данных</option>`;
-        document.getElementById("modelSelect").innerHTML = `<option value="ALL">Все модели</option>`;
+    function filterCollectionsDropdown() {
+      const q = document.getElementById("colSearchInput").value.trim().toLowerCase();
+      const sel = document.getElementById("collectionSelect");
+      const prev = sel.value;
+      const filtered = allCollectionNames.filter(n => !q || n.toLowerCase().includes(q));
+      if (!filtered.length) {
+        sel.innerHTML = `<option value="">Коллекция не найдена</option>`;
+        renderAllLanes();
         return;
       }
-      colSel.innerHTML = names.map(n => `<option value="${escapeHtml(n)}">${escapeHtml(n)}</option>`).join("");
+      sel.innerHTML = filtered.map(n => `<option value="${escapeHtml(n)}">${escapeHtml(n)}</option>`).join("");
+      if (filtered.includes(prev)) sel.value = prev;
+      onCollectionChange();
+    }
+
+    function stepCollection(dir) {
+      const sel = document.getElementById("collectionSelect");
+      if (!sel.options.length) return;
+      const nextIdx = (sel.selectedIndex + dir + sel.options.length) % sel.options.length;
+      sel.selectedIndex = nextIdx;
       onCollectionChange();
     }
 
     function onCollectionChange() {
-      const colName = document.getElementById("collectionSelect").value;
-      const modelSel = document.getElementById("modelSelect");
-      const modelsObj = (floorsData[colName] && floorsData[colName].models) ? floorsData[colName].models : {};
-      const modelNames = Object.keys(modelsObj).sort();
-
-      modelSel.innerHTML =
-        `<option value="ALL">Все модели (${modelNames.length})</option>` +
-        modelNames.map(m => `<option value="${escapeHtml(m)}">${escapeHtml(m)}</option>`).join("");
-
+      selected = { models: new Set(), backdrops: new Set(), symbols: new Set() };
+      document.getElementById("attrSearch").value = "";
+      updateFilterPills();
+      renderSelectedChips();
+      if (activeDrawer) renderAttrDrawer();
       const lane = document.getElementById("lane-marketapp");
       if (lane) lane.scrollLeft = 0;
       renderAllLanes();
     }
 
-    function formatGramAndRub(tonVal) {
-      if (!tonVal || tonVal <= 0) return "";
-      const { gram_ton, gram_rub, ton_rub } = liveRates;
-      if (gram_ton > 0 && gram_rub > 0) {
-        const grams = tonVal / gram_ton;
-        const rubs = grams * gram_rub;
-        return `⚡ ${fmtNum(grams)} GRAM · ≈ ${fmtNum(rubs)} ₽`;
+    function clearAllFilters() {
+      selected = { models: new Set(), backdrops: new Set(), symbols: new Set() };
+      updateFilterPills();
+      renderSelectedChips();
+      if (activeDrawer) renderAttrDrawer();
+      renderAllLanes();
+    }
+
+    function toggleDrawer(type) {
+      const drawer = document.getElementById("attrDrawer");
+      if (activeDrawer === type) {
+        activeDrawer = null;
+        drawer.classList.remove("open");
+      } else {
+        activeDrawer = type;
+        document.getElementById("attrSearch").value = "";
+        drawer.classList.add("open");
+        renderAttrDrawer();
       }
-      if (ton_rub > 0) {
-        return `≈ ${fmtNum(tonVal * ton_rub)} ₽`;
+      updateFilterPills();
+    }
+
+    function updateFilterPills() {
+      const labels = {
+        models: selected.models.size ? `${selected.models.size} моделей` : "Все модели",
+        backdrops: selected.backdrops.size ? `${selected.backdrops.size} фонов` : "Все фоны",
+        symbols: selected.symbols.size ? `${selected.symbols.size} узоров` : "Все узоры",
+      };
+      ["models", "backdrops", "symbols"].forEach(t => {
+        document.getElementById(`lbl-${t}`).textContent = labels[t];
+        const pill = document.getElementById(`pill-${t}`);
+        pill.classList.toggle("open", activeDrawer === t);
+        pill.classList.toggle("has-sel", selected[t].size > 0);
+      });
+    }
+
+    function renderSelectedChips() {
+      const box = document.getElementById("selectedBox");
+      const wrap = document.getElementById("selectedChips");
+      const items = [];
+      selected.models.forEach(v => items.push({ type: "models", label: `🎁 ${v}`, val: v }));
+      selected.backdrops.forEach(v => items.push({ type: "backdrops", label: `🎨 ${v}`, val: v }));
+      selected.symbols.forEach(v => items.push({ type: "symbols", label: `✨ ${v}`, val: v }));
+
+      if (!items.length) {
+        box.classList.remove("has-items");
+        wrap.innerHTML = "";
+        return;
       }
-      return "";
+      box.classList.add("has-items");
+      wrap.innerHTML = items.map(it =>
+        `<span class="sel-chip" onclick="toggleAttrItem('${it.type}', '${escapeHtml(it.val).replace(/'/g, "\\'")}')">${escapeHtml(it.label)} ✕</span>`
+      ).join("");
+    }
+
+    function toggleAttrItem(type, val) {
+      if (selected[type].has(val)) selected[type].delete(val);
+      else selected[type].add(val);
+      updateFilterPills();
+      renderSelectedChips();
+      if (activeDrawer === type) renderAttrDrawer();
+      renderAllLanes();
+    }
+
+    function toggleRarityGroup(type, namesJson) {
+      const names = JSON.parse(decodeURIComponent(namesJson));
+      const allSelected = names.every(n => selected[type].has(n));
+      names.forEach(n => {
+        if (allSelected) selected[type].delete(n);
+        else selected[type].add(n);
+      });
+      updateFilterPills();
+      renderSelectedChips();
+      renderAttrDrawer();
+      renderAllLanes();
+    }
+
+    function renderAttrDrawer() {
+      const container = document.getElementById("attrGroupsContainer");
+      const colName = document.getElementById("collectionSelect").value;
+      const colObj = floorsData[colName] || {};
+      const sourceObj = colObj[activeDrawer] || {};
+      const q = document.getElementById("attrSearch").value.trim().toLowerCase();
+
+      const entries = Object.entries(sourceObj)
+        .filter(([name]) => !q || name.toLowerCase().includes(q));
+
+      if (!entries.length) {
+        container.innerHTML = `<div class="lane-empty">Нет данных (обнови floors_cache.json)</div>`;
+        return;
+      }
+
+      // Группировка по редкости (perc) по возрастанию
+      const groups = {};
+      entries.forEach(([name, info]) => {
+        const percStr = String(info.perc || "?");
+        if (!groups[percStr]) groups[percStr] = [];
+        groups[percStr].push({ name, ...info });
+      });
+
+      const sortedPercKeys = Object.keys(groups).sort((a, b) => {
+        const na = parseFloat(a); const nb = parseFloat(b);
+        if (isNaN(na) && isNaN(nb)) return a.localeCompare(b);
+        if (isNaN(na)) return 1;
+        if (isNaN(nb)) return -1;
+        return na - nb;
+      });
+
+      container.innerHTML = sortedPercKeys.map(perc => {
+        const list = groups[perc].sort((a, b) => (a.floor_ton ?? 999999) - (b.floor_ton ?? 999999));
+        const namesEncoded = encodeURIComponent(JSON.stringify(list.map(x => x.name)));
+        const tilesHtml = list.map(it => {
+          const isSel = selected[activeDrawer].has(it.name);
+          const safeName = escapeHtml(it.name).replace(/'/g, "\\'");
+          const imgHtml = it.image
+            ? `<img src="${escapeHtml(it.image)}" loading="lazy" onerror="this.remove()" />`
+            : `<span style="font-size:16px;opacity:0.5;">${activeDrawer === 'backdrops' ? '🎨' : activeDrawer === 'symbols' ? '✨' : '🎁'}</span>`;
+          return `
+            <div class="attr-tile ${isSel ? 'selected' : ''}" onclick="toggleAttrItem('${activeDrawer}', '${safeName}')">
+              ${it.count != null ? `<span class="attr-count">${it.count}</span>` : ""}
+              <div class="attr-img-box">${imgHtml}</div>
+              <div class="attr-name" title="${escapeHtml(it.name)}">${escapeHtml(it.name)}</div>
+              <div class="attr-price">${escapeHtml(it.floor_display || "—")} 💎</div>
+            </div>
+          `;
+        }).join("");
+
+        return `
+          <div class="rarity-group">
+            <div class="rarity-head">
+              <div>Редкость: <strong>${escapeHtml(perc)}%</strong>
+                <span class="select-all-btn" onclick="toggleRarityGroup('${activeDrawer}', '${namesEncoded}')">Выбрать все</span>
+              </div>
+              <span>${list.length} шт.</span>
+            </div>
+            <div class="attr-grid">${tilesHtml}</div>
+          </div>
+        `;
+      }).join("");
+    }
+
+    function buildMarketAppUrl(address, modelName) {
+      if (!address) return "";
+      const parts = [`Model~${encodeURIComponent(modelName)}`];
+      selected.backdrops.forEach(b => parts.push(`Backdrop~${encodeURIComponent(b)}`));
+      selected.symbols.forEach(s => parts.push(`Symbol~${encodeURIComponent(s)}`));
+      return `https://marketapp.org/collection/${address}/?attrs=${parts.join("|")}`;
     }
 
     function renderAllLanes() {
       const colName = document.getElementById("collectionSelect").value;
-      const selectedModel = document.getElementById("modelSelect").value;
-      const query = document.getElementById("modelSearch").value.trim().toLowerCase();
       const lane = document.getElementById("lane-marketapp");
       const badge = document.getElementById("marketappCount");
 
       if (!colName || !floorsData[colName]) {
-        badge.textContent = "0 шт.";
-        lane.innerHTML = `<div class="lane-empty">Залей floors_cache.json в репозиторий GitHub Pages, чтобы видеть живые флуры моделей</div>`;
+        badge.textContent = "0 мод.";
+        lane.innerHTML = `<div class="lane-empty">Залей floors_cache.json в GitHub Pages</div>`;
         return;
       }
 
-      const modelsObj = floorsData[colName].models || {};
+      const colData = floorsData[colName];
+      const address = colData.address || "";
+      const modelsObj = colData.models || {};
+
       let items = Object.entries(modelsObj).map(([name, info]) => ({
         name,
         floor_ton: info.floor_ton,
         floor_display: info.floor_display || "—",
         perc: info.perc || "?",
         count: info.count ?? "—",
-        url: info.url || "",
+        url: buildMarketAppUrl(address, name) || info.url || "",
         image: info.image || "",
         is_real_nft: Boolean(info.is_real_nft)
       }));
 
-      if (selectedModel && selectedModel !== "ALL") {
-        items = items.filter(it => it.name === selectedModel);
-      }
-      if (query) {
-        items = items.filter(it => it.name.toLowerCase().includes(query));
+      if (selected.models.size > 0) {
+        items = items.filter(it => selected.models.has(it.name));
       }
 
       items.sort((a, b) => (a.floor_ton ?? 999999999) - (b.floor_ton ?? 999999999));
@@ -1031,29 +1136,23 @@
       }
 
       lane.innerHTML = items.map(it => {
-        const gramRubLine = formatGramAndRub(it.floor_ton);
+        const rubStr = (it.floor_ton && gramRubRate > 0)
+          ? `≈ ${fmtNum(it.floor_ton * gramRubRate)} ₽`
+          : "";
         const imgClass = it.is_real_nft ? "real-nft" : "plain-attr";
         return `
-          <div class="gift-card" data-url="${escapeHtml(it.url)}" data-title="${escapeHtml(it.name)}: ${escapeHtml(it.floor_display)} TON">
+          <div class="gift-card" data-url="${escapeHtml(it.url)}" data-title="${escapeHtml(it.name)}: ${escapeHtml(it.floor_display)} GRAM">
             <div class="gift-thumb">
+              <span class="gift-rarity-tag">${escapeHtml(it.perc)}%</span>
               ${it.image
-                ? `<img class="${imgClass}" src="${escapeHtml(it.image)}" alt="${escapeHtml(it.name)}" loading="lazy" onerror="this.outerHTML='<span class=\\'gift-thumb-placeholder\\'>🎁</span>'" />`
-                : `<span class="gift-thumb-placeholder">🎁</span>`
+                ? `<img class="${imgClass}" src="${escapeHtml(it.image)}" alt="${escapeHtml(it.name)}" loading="lazy" onerror="this.outerHTML='<span style=\\'font-size:22px;opacity:0.4\\'>🎁</span>'" />`
+                : `<span style="font-size:22px;opacity:0.4">🎁</span>`
               }
             </div>
-            <div>
-              <div class="gift-col">${escapeHtml(colName)}</div>
-              <div class="gift-model">${escapeHtml(it.name)}</div>
-            </div>
-            <div>
-              <div class="gift-meta">
-                <span>Редкость ${escapeHtml(it.perc)}%</span>
-                <span>#${escapeHtml(it.count)}</span>
-              </div>
-              <div class="price-box" style="margin-top:6px;">
-                <div class="price-ton">💎 ${escapeHtml(it.floor_display)} TON</div>
-                ${gramRubLine ? `<div class="price-gram-rub">${gramRubLine}</div>` : ""}
-              </div>
+            <div class="gift-model" title="${escapeHtml(it.name)}">${escapeHtml(it.name)}</div>
+            <div class="price-box">
+              <div class="price-gram">💎 ${escapeHtml(it.floor_display)} GRAM</div>
+              ${rubStr ? `<div class="price-rub">${rubStr}</div>` : ""}
             </div>
           </div>
         `;
@@ -1079,7 +1178,6 @@
     function syncSettings() {
       const retry = document.getElementById("optRetry").checked;
       const ar = document.getElementById("optAr").checked;
-      document.getElementById("arStatus").textContent = ar ? "ON" : "OFF";
       sendAction("update_settings", { preview_retry_enabled: retry, ar_enabled: ar });
     }
 
