@@ -1,28 +1,59 @@
 <!DOCTYPE html>
-<html lang="ru">
+<html lang="ru" data-theme="dark">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
-  <title>CRIMSON // NFT & PLAYEROK</title>
+  <title>KiparaCC // Control Center</title>
   <script src="https://telegram.org/js/telegram-web-app.js"></script>
   <style>
     :root {
-      --bg-main: #080506;
-      --bg-card: #130a0d;
-      --bg-card-2: #1a0d12;
-      --bg-elevated: #231017;
-      --crimson: #e11d48;
-      --crimson-bright: #ff2a55;
-      --crimson-glow: rgba(225, 29, 72, 0.35);
-      --border: rgba(255, 42, 85, 0.24);
-      --border-soft: rgba(255, 255, 255, 0.08);
-      --text-main: #f9fafb;
-      --text-muted: #9f8c92;
-      --green: #22c55e;
-      --amber: #fbbf24;
-      --radius-lg: 14px;
-      --radius-md: 10px;
+      --bg-space-1: #16090f;
+      --bg-space-2: #240d17;
+      --bg-space-3: #10060a;
+      --bg-card: rgba(34, 15, 23, 0.78);
+      --bg-card-solid: #210e16;
+      --bg-card-hover: rgba(54, 21, 34, 0.88);
+      --bg-input: rgba(20, 8, 13, 0.85);
+      --bg-tile: rgba(40, 17, 26, 0.82);
+      --crimson: #ef234e;
+      --crimson-bright: #ff3b67;
+      --crimson-soft: rgba(255, 59, 103, 0.18);
+      --crimson-glow: rgba(255, 59, 103, 0.42);
+      --border: rgba(255, 82, 120, 0.30);
+      --border-soft: rgba(255, 140, 165, 0.14);
+      --text-main: #fff5f7;
+      --text-secondary: #e2c2cb;
+      --text-muted: #b38c98;
+      --gold: #ffd166;
+      --green: #34d399;
+      --shadow-card: 0 10px 28px rgba(0, 0, 0, 0.38);
+      --radius-lg: 16px;
+      --radius-md: 12px;
+      --spring: cubic-bezier(0.34, 1.56, 0.64, 1);
       --ease: cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    html[data-theme="bright"] {
+      --bg-space-1: #fff1f4;
+      --bg-space-2: #ffe0e8;
+      --bg-space-3: #ffd4df;
+      --bg-card: rgba(255, 255, 255, 0.82);
+      --bg-card-solid: #ffffff;
+      --bg-card-hover: rgba(255, 240, 244, 0.96);
+      --bg-input: rgba(255, 255, 255, 0.92);
+      --bg-tile: rgba(255, 245, 248, 0.92);
+      --crimson: #e11d48;
+      --crimson-bright: #ff1f53;
+      --crimson-soft: rgba(225, 29, 72, 0.12);
+      --crimson-glow: rgba(225, 29, 72, 0.28);
+      --border: rgba(225, 29, 72, 0.26);
+      --border-soft: rgba(190, 18, 60, 0.14);
+      --text-main: #2a0a14;
+      --text-secondary: #5e2234;
+      --text-muted: #8a4b5e;
+      --gold: #b45309;
+      --green: #059669;
+      --shadow-card: 0 8px 24px rgba(225, 29, 72, 0.10);
     }
 
     * {
@@ -34,164 +65,520 @@
     body {
       margin: 0;
       padding: 0;
-      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Inter, sans-serif;
+      font-family: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
       background:
-        radial-gradient(circle at 50% -5%, rgba(225, 29, 72, 0.22), transparent 50%),
-        var(--bg-main);
+        radial-gradient(ellipse 90% 60% at 85% 5%, rgba(255, 59, 103, 0.30), transparent 60%),
+        radial-gradient(ellipse 75% 55% at 10% 90%, rgba(190, 18, 60, 0.22), transparent 60%),
+        linear-gradient(155deg, var(--bg-space-1) 0%, var(--bg-space-2) 48%, var(--bg-space-3) 100%);
+      background-attachment: fixed;
       color: var(--text-main);
       min-height: 100vh;
       overflow-x: hidden;
+      transition: background 0.35s var(--ease), color 0.25s var(--ease);
     }
 
+    /* === КОСМИЧЕСКИЙ СЛОЙ С МАРСОМ И ОРБИТАЛЬНОЙ РАКЕТОЙ === */
+    .cosmos-layer {
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      z-index: 0;
+      overflow: hidden;
+    }
+
+    .starfield {
+      position: absolute;
+      inset: 0;
+      opacity: 0.65;
+      background-image:
+        radial-gradient(1.4px 1.4px at 12% 18%, rgba(255, 235, 240, 0.9), transparent),
+        radial-gradient(1.2px 1.2px at 26% 74%, rgba(255, 190, 205, 0.8), transparent),
+        radial-gradient(1.6px 1.6px at 42% 28%, rgba(255, 255, 255, 0.85), transparent),
+        radial-gradient(1.1px 1.1px at 64% 62%, rgba(255, 160, 185, 0.8), transparent),
+        radial-gradient(1.8px 1.8px at 78% 82%, rgba(255, 235, 240, 0.9), transparent),
+        radial-gradient(1.2px 1.2px at 18% 46%, rgba(255, 200, 215, 0.7), transparent),
+        radial-gradient(1.4px 1.4px at 54% 14%, rgba(255, 255, 255, 0.75), transparent),
+        radial-gradient(1.3px 1.3px at 88% 48%, rgba(255, 180, 200, 0.8), transparent),
+        radial-gradient(1.1px 1.1px at 34% 88%, rgba(255, 255, 255, 0.7), transparent),
+        radial-gradient(1.5px 1.5px at 70% 22%, rgba(255, 215, 225, 0.85), transparent);
+      animation: twinkle 6s ease-in-out infinite alternate;
+    }
+
+    html[data-theme="bright"] .starfield {
+      opacity: 0.35;
+      filter: hue-rotate(340deg) saturate(2);
+    }
+
+    .mars-rig {
+      position: absolute;
+      top: -42px;
+      right: -38px;
+      width: 240px;
+      height: 240px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      transition: opacity 0.35s ease;
+    }
+
+    .cosmos-layer.mars-hidden .mars-rig {
+      opacity: 0;
+    }
+
+    .mars-planet {
+      position: relative;
+      width: 156px;
+      height: 156px;
+      border-radius: 50%;
+      z-index: 2;
+      background:
+        radial-gradient(circle at 30% 28%, #ff937b 0%, #e5485b 36%, #a31937 72%, #4a0918 100%);
+      box-shadow:
+        0 0 55px rgba(255, 64, 102, 0.45),
+        inset -22px -18px 34px rgba(30, 4, 12, 0.65),
+        inset 10px 10px 24px rgba(255, 195, 175, 0.35);
+      overflow: hidden;
+    }
+
+    .mars-planet::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background:
+        radial-gradient(circle at 26% 62%, rgba(110, 16, 35, 0.55) 0 14px, transparent 15px),
+        radial-gradient(circle at 60% 34%, rgba(125, 20, 40, 0.42) 0 22px, transparent 24px),
+        radial-gradient(circle at 72% 68%, rgba(95, 12, 28, 0.5) 0 11px, transparent 12px),
+        radial-gradient(circle at 42% 24%, rgba(255, 185, 165, 0.25) 0 9px, transparent 10px);
+    }
+
+    .mars-ring {
+      position: absolute;
+      width: 230px;
+      height: 76px;
+      border-radius: 50%;
+      border: 1.5px dashed rgba(255, 120, 150, 0.32);
+      transform: rotate(-22deg);
+      z-index: 1;
+    }
+
+    .rocket-orbit-wrap {
+      position: absolute;
+      inset: 0;
+      transform: rotate(-22deg);
+      z-index: 3;
+      animation: rocketDepth 9s linear infinite;
+    }
+
+    .rocket-ship {
+      position: absolute;
+      top: 50%;
+      left: 50%;
+      width: 26px;
+      height: 26px;
+      margin-left: -13px;
+      margin-top: -13px;
+      filter: drop-shadow(0 0 8px rgba(255, 110, 130, 0.9));
+      animation: rocketPath 9s linear infinite;
+    }
+
+    @keyframes rocketPath {
+      0%   { transform: translate(114px, 0px) rotate(90deg) scale(0.9); }
+      25%  { transform: translate(0px, 38px) rotate(180deg) scale(1.15); }
+      50%  { transform: translate(-114px, 0px) rotate(270deg) scale(0.85); }
+      75%  { transform: translate(0px, -38px) rotate(360deg) scale(0.68); }
+      100% { transform: translate(114px, 0px) rotate(450deg) scale(0.9); }
+    }
+
+    @keyframes rocketDepth {
+      0%, 52%  { z-index: 4; opacity: 1; }
+      53%, 96% { z-index: 1; opacity: 0.72; }
+      97%, 100%{ z-index: 4; opacity: 1; }
+    }
+
+    @keyframes twinkle {
+      from { opacity: 0.48; }
+      to   { opacity: 0.85; }
+    }
+
+    /* === ОСНОВНОЙ КОНТЕЙНЕР (РАСШИРЕН В 2 РАЗА) === */
     .app {
-      max-width: 580px;
+      position: relative;
+      z-index: 2;
+      width: 100%;
+      max-width: 1120px;
       margin: 0 auto;
-      padding: 10px 10px 36px;
+      padding: 12px 14px 44px;
     }
 
+    .svg-ico {
+      width: 15px;
+      height: 15px;
+      flex-shrink: 0;
+      display: inline-block;
+      vertical-align: middle;
+    }
+
+    .svg-ico-sm {
+      width: 12px;
+      height: 12px;
+      flex-shrink: 0;
+    }
+
+    /* Шапка KiparaCC */
     .header {
       display: flex;
       align-items: center;
       justify-content: space-between;
-      padding: 9px 12px;
+      gap: 10px;
+      padding: 11px 16px;
       border-radius: var(--radius-lg);
-      background: linear-gradient(135deg, rgba(136, 19, 55, 0.42), rgba(19, 10, 13, 0.94));
+      background: var(--bg-card);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
       border: 1px solid var(--border);
-      margin-bottom: 7px;
+      box-shadow: var(--shadow-card);
+      margin-bottom: 10px;
+    }
+
+    .brand-left {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .brand-emblem {
+      width: 34px;
+      height: 34px;
+      border-radius: 11px;
+      background: linear-gradient(135deg, var(--crimson-bright), #9f1239);
+      box-shadow: 0 4px 16px var(--crimson-glow);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: #fff;
     }
 
     .brand-title {
-      font-size: 14px;
-      font-weight: 800;
-      letter-spacing: 0.6px;
+      font-size: 16px;
+      font-weight: 900;
+      letter-spacing: 0.8px;
       display: flex;
       align-items: center;
-      gap: 6px;
+      gap: 7px;
     }
 
-    .pulse-dot {
-      width: 7px;
-      height: 7px;
-      border-radius: 50%;
-      background: var(--crimson-bright);
-      box-shadow: 0 0 10px var(--crimson-bright);
-      animation: pulseGlow 2s infinite ease-in-out;
+    .brand-cc-tag {
+      font-size: 10px;
+      font-weight: 800;
+      letter-spacing: 0.6px;
+      padding: 2px 6px;
+      border-radius: 6px;
+      background: var(--crimson-soft);
+      border: 1px solid var(--border);
+      color: var(--crimson-bright);
     }
 
     .brand-sub {
-      font-size: 10px;
+      font-size: 11px;
       color: var(--text-muted);
       margin-top: 1px;
     }
 
+    .header-right {
+      display: flex;
+      align-items: center;
+      gap: 7px;
+    }
+
     .rate-pill {
-      padding: 4px 8px;
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      padding: 6px 10px;
       border-radius: 999px;
-      font-size: 10px;
+      font-size: 11px;
       font-weight: 800;
-      color: #fde68a;
-      background: rgba(225, 29, 72, 0.18);
-      border: 1px solid rgba(255, 42, 85, 0.4);
+      color: var(--gold);
+      background: var(--crimson-soft);
+      border: 1px solid var(--border);
       white-space: nowrap;
     }
 
+    .mini-icon-btn {
+      width: 32px;
+      height: 32px;
+      border-radius: 10px;
+      border: 1px solid var(--border);
+      background: var(--bg-tile);
+      color: var(--text-main);
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      transition: transform 0.22s var(--spring), background 0.18s ease, box-shadow 0.18s ease;
+    }
+
+    .mini-icon-btn:hover {
+      background: var(--bg-card-hover);
+      box-shadow: 0 0 12px var(--crimson-soft);
+    }
+
+    .mini-icon-btn:active {
+      transform: scale(0.9);
+    }
+
+    /* Вкладки */
     .tabs {
       display: grid;
       grid-template-columns: repeat(3, 1fr);
-      gap: 4px;
-      background: #10080b;
-      padding: 3px;
-      border-radius: var(--radius-md);
+      gap: 6px;
+      background: var(--bg-card);
+      backdrop-filter: blur(12px);
+      padding: 5px;
+      border-radius: 14px;
       border: 1px solid var(--border);
-      margin-bottom: 8px;
+      margin-bottom: 10px;
     }
 
     .tab-btn {
       border: none;
       background: transparent;
       color: var(--text-muted);
-      font-size: 11px;
-      font-weight: 700;
-      padding: 7px 5px;
-      border-radius: 8px;
+      font-size: 12px;
+      font-weight: 800;
+      letter-spacing: 0.3px;
+      padding: 9px 10px;
+      border-radius: 10px;
       cursor: pointer;
-      transition: all 0.2s var(--ease);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 7px;
+      transition: all 0.25s var(--spring);
+    }
+
+    .tab-btn:hover {
+      color: var(--text-main);
+      background: var(--crimson-soft);
+    }
+
+    .tab-btn:active {
+      transform: scale(0.96);
     }
 
     .tab-btn.active {
       color: #fff;
-      background: linear-gradient(135deg, var(--crimson), #9f1239);
-      box-shadow: 0 4px 12px var(--crimson-glow);
+      background: linear-gradient(135deg, var(--crimson-bright), #be123c);
+      box-shadow: 0 6px 18px var(--crimson-glow);
     }
 
     .screen { display: none; }
-    .screen.active { display: block; animation: fadeIn 0.2s var(--ease) forwards; }
+    .screen.active { display: block; animation: fadeIn 0.24s var(--ease) forwards; }
 
-    /* Поиск и выбор коллекции */
-    .col-search-input {
-      width: 100%;
-      height: 32px;
-      padding: 0 10px;
-      border-radius: 9px;
-      border: 1px solid var(--border-soft);
-      background: #0d0709;
-      color: #fff;
-      font-size: 12px;
-      font-weight: 600;
-      outline: none;
-      margin-bottom: 6px;
-    }
-
-    .col-search-input:focus { border-color: var(--crimson-bright); }
-
+    /* === ВЫБОР КОЛЛЕКЦИИ С PNG И ПОИСКОМ === */
     .col-nav-row {
       display: flex;
       align-items: center;
-      gap: 5px;
-      margin-bottom: 6px;
+      gap: 7px;
+      margin-bottom: 8px;
+      position: relative;
     }
 
-    .icon-btn {
-      width: 34px;
-      height: 34px;
+    .nav-step-btn {
+      width: 40px;
+      height: 40px;
       flex-shrink: 0;
-      border-radius: 9px;
+      border-radius: 12px;
       border: 1px solid var(--border);
       background: var(--bg-card);
-      color: #fff;
-      font-size: 15px;
-      font-weight: 800;
+      backdrop-filter: blur(10px);
+      color: var(--text-main);
       cursor: pointer;
       display: flex;
       align-items: center;
       justify-content: center;
+      transition: transform 0.22s var(--spring), border-color 0.18s ease, background 0.18s ease;
     }
 
-    .icon-btn:active { transform: scale(0.93); }
+    .nav-step-btn:hover {
+      border-color: var(--crimson-bright);
+      background: var(--bg-card-hover);
+    }
 
-    .col-select-wrap { flex: 1; }
+    .nav-step-btn:active {
+      transform: scale(0.91);
+    }
 
-    .col-select {
-      width: 100%;
-      height: 34px;
-      padding: 0 10px;
-      border-radius: 9px;
+    .col-trigger {
+      flex: 1;
+      height: 40px;
+      padding: 0 12px;
+      border-radius: 12px;
       border: 1px solid var(--border);
       background: var(--bg-card);
-      color: #fff;
-      font-size: 12px;
+      backdrop-filter: blur(12px);
+      color: var(--text-main);
+      font-size: 13px;
       font-weight: 800;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      transition: all 0.22s var(--spring);
+    }
+
+    .col-trigger:hover,
+    .col-trigger.open {
+      border-color: var(--crimson-bright);
+      box-shadow: 0 0 16px var(--crimson-soft);
+    }
+
+    .col-trigger:active { transform: scale(0.985); }
+
+    .col-trigger-main {
+      display: flex;
+      align-items: center;
+      gap: 9px;
+      min-width: 0;
+    }
+
+    .col-png {
+      width: 24px;
+      height: 24px;
+      border-radius: 6px;
+      object-fit: contain;
+      flex-shrink: 0;
+    }
+
+    .col-trigger-name {
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .col-trigger-meta {
+      font-size: 11px;
+      font-weight: 700;
+      color: var(--crimson-bright);
+      margin-left: auto;
+      white-space: nowrap;
+    }
+
+    /* Дропдаун поиска коллекций с PNG */
+    .col-dropdown {
+      display: none;
+      background: var(--bg-card-solid);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      padding: 10px;
+      margin-bottom: 9px;
+      box-shadow: var(--shadow-card);
+    }
+
+    .col-dropdown.open {
+      display: block;
+      animation: fadeIn 0.2s var(--ease);
+    }
+
+    .col-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(175px, 1fr));
+      gap: 6px;
+      max-height: 240px;
+      overflow-y: auto;
+      padding-right: 3px;
+      scrollbar-width: thin;
+      scrollbar-color: var(--crimson) transparent;
+    }
+
+    .col-option {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      padding: 6px 9px;
+      border-radius: 10px;
+      border: 1px solid var(--border-soft);
+      background: var(--bg-tile);
+      color: var(--text-main);
+      cursor: pointer;
+      transition: transform 0.18s var(--spring), border-color 0.15s ease, background 0.15s ease;
+    }
+
+    .col-option:hover {
+      border-color: var(--crimson-bright);
+      background: var(--bg-card-hover);
+    }
+
+    .col-option.active {
+      border-color: var(--crimson-bright);
+      background: var(--crimson-soft);
+      box-shadow: 0 0 12px var(--crimson-soft);
+    }
+
+    .col-option:active { transform: scale(0.96); }
+
+    .col-option-info {
+      min-width: 0;
+      flex: 1;
+    }
+
+    .col-option-name {
+      font-size: 11.5px;
+      font-weight: 800;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .col-option-floor {
+      font-size: 10px;
+      font-weight: 700;
+      color: var(--crimson-bright);
+    }
+
+    /* Поля поиска */
+    .search-box {
+      position: relative;
+      display: flex;
+      align-items: center;
+      margin-bottom: 8px;
+    }
+
+    .search-box .search-ico {
+      position: absolute;
+      left: 11px;
+      color: var(--text-muted);
+      pointer-events: none;
+    }
+
+    .search-input {
+      width: 100%;
+      height: 36px;
+      padding: 0 12px 0 33px;
+      border-radius: 10px;
+      border: 1px solid var(--border-soft);
+      background: var(--bg-input);
+      color: var(--text-main);
+      font-size: 12px;
+      font-weight: 600;
       outline: none;
-      text-align: center;
+      transition: border-color 0.18s ease, box-shadow 0.18s ease;
+    }
+
+    .search-input:focus {
+      border-color: var(--crimson-bright);
+      box-shadow: 0 0 0 3px var(--crimson-soft);
     }
 
     /* Блок "Выбрано" */
     .selected-box {
       background: var(--bg-card);
+      backdrop-filter: blur(10px);
       border: 1px solid var(--border-soft);
       border-radius: var(--radius-md);
-      padding: 6px 8px;
-      margin-bottom: 6px;
+      padding: 7px 10px;
+      margin-bottom: 8px;
       display: none;
     }
 
@@ -201,12 +588,20 @@
       display: flex;
       align-items: center;
       justify-content: space-between;
-      font-size: 10px;
-      font-weight: 700;
-      margin-bottom: 5px;
+      font-size: 10.5px;
+      font-weight: 800;
+      color: var(--text-muted);
+      text-transform: uppercase;
+      letter-spacing: 0.4px;
+      margin-bottom: 6px;
     }
 
-    .clear-link { color: #ff4d73; cursor: pointer; font-weight: 800; }
+    .clear-link {
+      color: var(--crimson-bright);
+      cursor: pointer;
+      font-weight: 800;
+      text-transform: none;
+    }
 
     .selected-chips {
       display: flex;
@@ -217,186 +612,265 @@
     .sel-chip {
       display: inline-flex;
       align-items: center;
-      gap: 4px;
-      padding: 3px 7px;
-      border-radius: 7px;
-      background: rgba(225, 29, 72, 0.16);
-      border: 1px solid rgba(255, 42, 85, 0.4);
-      font-size: 10px;
+      gap: 5px;
+      padding: 4px 8px;
+      border-radius: 8px;
+      background: var(--crimson-soft);
+      border: 1px solid var(--border);
+      font-size: 10.5px;
       font-weight: 700;
-      color: #fff;
+      color: var(--text-main);
       cursor: pointer;
+      transition: transform 0.16s var(--spring);
     }
 
-    /* 3 кнопки-фильтра */
+    .sel-chip:active { transform: scale(0.94); }
+
+    /* 3 кнопки-фильтра: Модели / Фоны / Узоры */
     .filter-pills {
       display: grid;
       grid-template-columns: repeat(3, 1fr);
-      gap: 5px;
-      margin-bottom: 7px;
+      gap: 7px;
+      margin-bottom: 8px;
     }
 
     .filter-pill {
-      height: 32px;
-      padding: 0 8px;
-      border-radius: 9px;
+      height: 36px;
+      padding: 0 11px;
+      border-radius: 11px;
       border: 1px solid var(--border-soft);
       background: var(--bg-card);
-      color: #e5dce0;
-      font-size: 11px;
-      font-weight: 700;
+      backdrop-filter: blur(10px);
+      color: var(--text-secondary);
+      font-size: 12px;
+      font-weight: 800;
       cursor: pointer;
       display: flex;
       align-items: center;
       justify-content: space-between;
+      transition: all 0.22s var(--spring);
     }
+
+    .filter-pill:hover {
+      border-color: var(--border);
+      background: var(--bg-card-hover);
+    }
+
+    .filter-pill:active { transform: scale(0.96); }
 
     .filter-pill.open,
     .filter-pill.has-sel {
       border-color: var(--crimson-bright);
-      background: rgba(225, 29, 72, 0.16);
-      color: #fff;
+      background: var(--crimson-soft);
+      color: var(--text-main);
+      box-shadow: 0 0 14px var(--crimson-soft);
     }
 
-    /* Большая удобная панель выбора моделей/фонов/узоров (чистые PNG) */
+    /* === ПАНЕЛЬ ФИЛЬТРОВ (ДО 10-12 ПЛИТОК В СТРОЧКУ) === */
     .attr-drawer {
-      background: #0f070a;
+      background: var(--bg-card);
+      backdrop-filter: blur(14px);
       border: 1px solid var(--border);
       border-radius: var(--radius-lg);
-      padding: 10px;
-      margin-bottom: 8px;
+      padding: 10px 11px;
+      margin-bottom: 10px;
+      box-shadow: var(--shadow-card);
       display: none;
     }
 
-    .attr-drawer.open { display: block; animation: fadeIn 0.2s var(--ease); }
+    .attr-drawer.open { display: block; animation: fadeIn 0.22s var(--ease); }
 
-    .attr-search {
-      width: 100%;
-      height: 36px;
-      padding: 0 11px;
-      border-radius: 10px;
+    .drawer-toolbar {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      margin-bottom: 8px;
+      flex-wrap: wrap;
+    }
+
+    .drawer-toolbar .search-box {
+      flex: 1;
+      min-width: 180px;
+      margin-bottom: 0;
+    }
+
+    .sort-toggle {
+      display: inline-flex;
+      background: var(--bg-input);
       border: 1px solid var(--border-soft);
-      background: #170b0f;
+      border-radius: 10px;
+      padding: 2px;
+      gap: 2px;
+    }
+
+    .sort-btn {
+      border: none;
+      background: transparent;
+      color: var(--text-muted);
+      font-size: 11px;
+      font-weight: 800;
+      padding: 6px 10px;
+      border-radius: 8px;
+      cursor: pointer;
+      transition: all 0.2s var(--spring);
+      white-space: nowrap;
+    }
+
+    .sort-btn.active {
+      background: linear-gradient(135deg, var(--crimson-bright), #be123c);
       color: #fff;
-      font-size: 12px;
-      outline: none;
-      margin-bottom: 10px;
+      box-shadow: 0 2px 10px var(--crimson-glow);
     }
 
     .attr-groups-scroll {
-      max-height: 58vh;
+      max-height: 56vh;
       overflow-y: auto;
       overflow-x: hidden;
       padding-right: 4px;
       scrollbar-width: thin;
-      scrollbar-color: rgba(225, 29, 72, 0.55) transparent;
+      scrollbar-color: var(--crimson) transparent;
     }
 
-    .rarity-group { margin-bottom: 12px; }
+    .tier-group { margin-bottom: 10px; }
 
-    .rarity-head {
+    .tier-head {
       display: flex;
       align-items: center;
       justify-content: space-between;
       font-size: 11px;
       color: var(--text-muted);
-      margin-bottom: 7px;
-      padding: 0 2px;
+      margin-bottom: 6px;
+      padding: 2px 2px;
     }
 
-    .rarity-head strong { color: #fff; }
-    .select-all-btn { color: #ff4d73; font-weight: 700; cursor: pointer; margin-left: 8px; }
+    .tier-title-wrap {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
 
+    .tier-badge {
+      font-size: 10px;
+      font-weight: 900;
+      letter-spacing: 0.4px;
+      text-transform: uppercase;
+      padding: 2px 7px;
+      border-radius: 6px;
+      background: var(--crimson-soft);
+      color: var(--crimson-bright);
+      border: 1px solid var(--border);
+    }
+
+    .tier-badge.tier-mid {
+      background: rgba(251, 191, 36, 0.14);
+      color: var(--gold);
+      border-color: rgba(251, 191, 36, 0.35);
+    }
+
+    .tier-badge.tier-low {
+      background: rgba(52, 211, 153, 0.14);
+      color: var(--green);
+      border-color: rgba(52, 211, 153, 0.35);
+    }
+
+    .select-all-btn {
+      color: var(--crimson-bright);
+      font-weight: 800;
+      cursor: pointer;
+      font-size: 11px;
+    }
+
+    .select-all-btn:hover { text-decoration: underline; }
+
+    /* Супер-компактная сетка: ~10 плиток в ряд на широком экране */
     .attr-grid {
       display: grid;
-      grid-template-columns: repeat(3, minmax(0, 1fr));
-      gap: 7px;
+      grid-template-columns: repeat(auto-fill, minmax(84px, 1fr));
+      gap: 5px;
     }
 
     .attr-tile {
       position: relative;
-      background: #170b10;
+      background: var(--bg-tile);
       border: 1px solid var(--border-soft);
-      border-radius: 11px;
-      padding: 8px 5px 6px;
+      border-radius: 10px;
+      padding: 5px 4px 5px;
       text-align: center;
       cursor: pointer;
-      transition: border-color 0.15s ease, transform 0.12s ease, background 0.15s ease;
+      transition: transform 0.18s var(--spring), border-color 0.14s ease, background 0.14s ease;
+    }
+
+    .attr-tile:hover {
+      border-color: var(--border);
+      background: var(--bg-card-hover);
     }
 
     .attr-tile.selected {
       border-color: var(--crimson-bright);
-      background: rgba(225, 29, 72, 0.24);
-      box-shadow: 0 0 10px rgba(225, 29, 72, 0.28);
+      background: var(--crimson-soft);
+      box-shadow: 0 0 12px var(--crimson-soft);
     }
 
-    .attr-tile:active { transform: scale(0.96); }
-
-    .attr-count {
-      position: absolute;
-      top: 4px;
-      right: 4px;
-      min-width: 18px;
-      height: 16px;
-      padding: 0 4px;
-      border-radius: 999px;
-      background: #e11d48;
-      color: #fff;
-      font-size: 9px;
-      font-weight: 800;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-    }
+    .attr-tile:active { transform: scale(0.93); }
 
     .attr-img-box {
-      width: 56px;
-      height: 56px;
-      margin: 2px auto 5px;
+      width: 40px;
+      height: 40px;
+      margin: 0 auto 3px;
       border-radius: 8px;
       overflow: hidden;
       display: flex;
       align-items: center;
       justify-content: center;
-      background: transparent;
     }
 
     .attr-img-box img {
       width: 100%;
       height: 100%;
       object-fit: contain;
-      padding: 2px;
+    }
+
+    .backdrop-swatch {
+      width: 34px;
+      height: 34px;
+      border-radius: 50%;
+      border: 1.5px solid rgba(255, 255, 255, 0.25);
+      box-shadow: inset 0 0 10px rgba(0, 0, 0, 0.35);
     }
 
     .attr-name {
-      font-size: 11px;
-      font-weight: 700;
-      color: #fff;
+      font-size: 9.5px;
+      font-weight: 800;
+      color: var(--text-main);
       white-space: nowrap;
       overflow: hidden;
       text-overflow: ellipsis;
+      line-height: 1.15;
     }
 
     .attr-price {
-      font-size: 10px;
-      font-weight: 700;
-      color: #ff6b8b;
+      font-size: 9px;
+      font-weight: 800;
+      color: var(--crimson-bright);
       margin-top: 2px;
+      white-space: nowrap;
     }
 
-    /* Ультра-компактные 4 линейки маркетов */
+    /* === 4 ЛИНЕЙКИ МАРКЕТОВ (ПЛАВНЫЙ 60FPS СКРОЛЛ) === */
     .market-lanes {
       display: flex;
       flex-direction: column;
-      gap: 7px;
+      gap: 8px;
     }
 
     .market-lane {
-      background: linear-gradient(180deg, var(--bg-card-2), var(--bg-card));
+      background: var(--bg-card);
+      backdrop-filter: blur(12px);
       border: 1px solid var(--border-soft);
-      border-radius: 12px;
-      padding: 7px 8px;
+      border-radius: 14px;
+      padding: 8px 10px;
       overflow: hidden;
+      box-shadow: var(--shadow-card);
     }
 
     .market-lane.active-market { border-color: var(--border); }
@@ -405,81 +879,87 @@
       display: flex;
       align-items: center;
       justify-content: space-between;
-      margin-bottom: 5px;
+      margin-bottom: 6px;
     }
 
     .lane-title {
       display: flex;
       align-items: center;
-      gap: 6px;
-      font-size: 12px;
-      font-weight: 800;
+      gap: 7px;
+      font-size: 12.5px;
+      font-weight: 900;
+      letter-spacing: 0.3px;
     }
 
     .lane-controls {
       display: flex;
       align-items: center;
-      gap: 4px;
+      gap: 5px;
     }
 
     .scroll-btn {
-      width: 22px;
-      height: 22px;
-      border-radius: 6px;
+      width: 24px;
+      height: 24px;
+      border-radius: 7px;
       border: 1px solid var(--border);
-      background: #1a0b10;
-      color: #fff;
-      font-size: 13px;
+      background: var(--bg-tile);
+      color: var(--text-main);
+      font-size: 14px;
       font-weight: 800;
       cursor: pointer;
       display: flex;
       align-items: center;
       justify-content: center;
+      transition: transform 0.18s var(--spring), background 0.15s ease;
     }
 
-    .lane-dot { width: 6px; height: 6px; border-radius: 50%; }
-    .lane-dot.online { background: var(--green); box-shadow: 0 0 8px rgba(34, 197, 94, 0.7); }
-    .lane-dot.offline { background: #6b5b60; }
+    .scroll-btn:hover { background: var(--crimson-soft); }
+    .scroll-btn:active { transform: scale(0.88); }
+
+    .lane-dot { width: 7px; height: 7px; border-radius: 50%; }
+    .lane-dot.online { background: var(--green); box-shadow: 0 0 8px var(--green); }
+    .lane-dot.offline { background: var(--text-muted); opacity: 0.5; }
 
     .lane-badge {
-      font-size: 9px;
+      font-size: 9.5px;
       font-weight: 800;
-      padding: 2px 6px;
+      padding: 2px 7px;
       border-radius: 999px;
       text-transform: uppercase;
+      letter-spacing: 0.4px;
     }
 
     .lane-badge.live {
-      color: #bbf7d0;
-      background: rgba(34, 197, 94, 0.16);
-      border: 1px solid rgba(34, 197, 94, 0.4);
+      color: var(--green);
+      background: rgba(52, 211, 153, 0.14);
+      border: 1px solid rgba(52, 211, 153, 0.4);
     }
 
     .lane-badge.soon {
       color: var(--text-muted);
-      background: rgba(255, 255, 255, 0.05);
-      border: 1px solid rgba(255, 255, 255, 0.1);
+      background: var(--bg-tile);
+      border: 1px solid var(--border-soft);
     }
 
-    /* Компактная горизонтальная линейка NFT */
+    /* Без scroll-behavior: smooth, чтобы JS-инерция шла 60 FPS без лагов */
     .gifts-strip {
       display: flex;
-      gap: 5px;
+      gap: 6px;
       overflow-x: auto;
-      padding-bottom: 4px;
-      scroll-behavior: smooth;
+      padding-bottom: 5px;
       cursor: grab;
+      will-change: scroll-position;
       scrollbar-width: thin;
-      scrollbar-color: rgba(225, 29, 72, 0.5) rgba(255, 255, 255, 0.04);
+      scrollbar-color: var(--crimson) transparent;
     }
 
-    .gifts-strip.dragging { cursor: grabbing; scroll-behavior: auto; }
-    .gifts-strip::-webkit-scrollbar { height: 3px; }
-    .gifts-strip::-webkit-scrollbar-thumb { background: rgba(225, 29, 72, 0.5); border-radius: 999px; }
+    .gifts-strip.dragging { cursor: grabbing; }
+    .gifts-strip::-webkit-scrollbar { height: 4px; }
+    .gifts-strip::-webkit-scrollbar-thumb { background: var(--crimson); border-radius: 999px; }
 
     .gift-card {
-      flex: 0 0 86px;
-      background: #0d0609;
+      flex: 0 0 84px;
+      background: var(--bg-tile);
       border: 1px solid var(--border);
       border-radius: 10px;
       padding: 4px;
@@ -488,17 +968,23 @@
       justify-content: space-between;
       gap: 3px;
       cursor: pointer;
-      transition: transform 0.14s var(--ease), border-color 0.18s ease;
+      contain: layout style;
+      transition: transform 0.18s var(--spring), border-color 0.15s ease;
     }
 
-    .gift-card:active { transform: scale(0.95); border-color: var(--crimson-bright); }
+    .gift-card:hover {
+      border-color: var(--crimson-bright);
+      transform: translateY(-2px);
+    }
+
+    .gift-card:active { transform: scale(0.94); }
 
     .gift-thumb {
       width: 100%;
       aspect-ratio: 1 / 1;
       border-radius: 7px;
-      background: radial-gradient(circle at 50% 35%, rgba(225, 29, 72, 0.16), rgba(255, 255, 255, 0.03));
-      border: 1px solid rgba(255, 255, 255, 0.06);
+      background: var(--bg-input);
+      border: 1px solid var(--border-soft);
       display: flex;
       align-items: center;
       justify-content: center;
@@ -510,7 +996,7 @@
     .gift-thumb img.real-nft { object-fit: cover; }
     .gift-thumb img.plain-attr { object-fit: contain; padding: 4px; }
 
-    .gift-rarity-tag {
+    .gift-tag {
       position: absolute;
       top: 3px;
       left: 3px;
@@ -518,31 +1004,31 @@
       font-weight: 800;
       padding: 1px 4px;
       border-radius: 5px;
-      background: rgba(8, 5, 6, 0.78);
+      background: rgba(16, 6, 10, 0.78);
       color: #ffd6df;
     }
 
     .gift-model {
-      font-size: 10px;
+      font-size: 9.5px;
       font-weight: 800;
-      color: #fff;
+      color: var(--text-main);
       white-space: nowrap;
       overflow: hidden;
       text-overflow: ellipsis;
     }
 
     .price-box {
-      background: rgba(225, 29, 72, 0.14);
-      border: 1px solid rgba(225, 29, 72, 0.32);
+      background: var(--crimson-soft);
+      border: 1px solid var(--border);
       border-radius: 6px;
-      padding: 3px 3px;
+      padding: 3px 2px;
       text-align: center;
     }
 
     .price-gram {
       font-size: 9.5px;
-      font-weight: 800;
-      color: #ff4d73;
+      font-weight: 900;
+      color: var(--crimson-bright);
       line-height: 1.1;
       white-space: nowrap;
     }
@@ -550,7 +1036,7 @@
     .price-rub {
       font-size: 8.5px;
       font-weight: 700;
-      color: #fde68a;
+      color: var(--gold);
       line-height: 1.1;
       margin-top: 1px;
       white-space: nowrap;
@@ -558,49 +1044,131 @@
 
     .lane-empty {
       width: 100%;
-      padding: 8px;
-      border-radius: 8px;
-      background: rgba(255, 255, 255, 0.02);
-      border: 1px dashed rgba(255, 255, 255, 0.08);
+      padding: 10px;
+      border-radius: 9px;
+      background: var(--bg-tile);
+      border: 1px dashed var(--border-soft);
       color: var(--text-muted);
-      font-size: 10px;
+      font-size: 11px;
+      font-weight: 600;
       text-align: center;
+    }
+
+    /* Карточки действий и настроек */
+    .grid-2 {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(290px, 1fr));
+      gap: 10px;
     }
 
     .card {
       background: var(--bg-card);
+      backdrop-filter: blur(14px);
       border: 1px solid var(--border);
       border-radius: var(--radius-lg);
-      padding: 12px;
-      margin-bottom: 10px;
+      padding: 14px;
+      box-shadow: var(--shadow-card);
     }
 
-    .card-title { font-size: 13px; font-weight: 800; margin-bottom: 10px; }
+    .card-title {
+      font-size: 13px;
+      font-weight: 900;
+      letter-spacing: 0.4px;
+      text-transform: uppercase;
+      color: var(--text-main);
+      margin-bottom: 12px;
+      display: flex;
+      align-items: center;
+      gap: 7px;
+    }
+
+    .card-title .accent-bar {
+      width: 3px;
+      height: 14px;
+      border-radius: 99px;
+      background: var(--crimson-bright);
+      box-shadow: 0 0 8px var(--crimson-glow);
+    }
 
     .btn {
       width: 100%;
-      min-height: 38px;
+      min-height: 40px;
       border: none;
-      border-radius: 10px;
+      border-radius: 12px;
       font-size: 12px;
-      font-weight: 700;
+      font-weight: 800;
+      letter-spacing: 0.2px;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      padding: 9px 14px;
+      transition: transform 0.22s var(--spring), box-shadow 0.2s ease, background 0.2s ease;
+    }
+
+    .btn:active { transform: scale(0.96); }
+
+    .btn-primary {
+      background: linear-gradient(135deg, var(--crimson-bright), #be123c);
+      color: #fff;
+      box-shadow: 0 6px 18px var(--crimson-glow);
+    }
+
+    .btn-primary:hover {
+      box-shadow: 0 8px 24px var(--crimson-glow);
+      transform: translateY(-1px);
+    }
+
+    .btn-ghost {
+      background: var(--bg-tile);
+      color: var(--text-main);
+      border: 1px solid var(--border);
+    }
+
+    .btn-ghost:hover {
+      background: var(--bg-card-hover);
+      border-color: var(--crimson-bright);
+    }
+
+    .theme-selector {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 8px;
+      margin-bottom: 10px;
+    }
+
+    .theme-card-btn {
+      padding: 10px 12px;
+      border-radius: 12px;
+      border: 1px solid var(--border-soft);
+      background: var(--bg-tile);
+      color: var(--text-main);
+      font-size: 12px;
+      font-weight: 800;
       cursor: pointer;
       display: flex;
       align-items: center;
       justify-content: center;
-      gap: 6px;
-      padding: 8px 12px;
+      gap: 7px;
+      transition: all 0.22s var(--spring);
     }
 
-    .btn-primary { background: linear-gradient(135deg, var(--crimson-bright), #be123c); color: #fff; }
-    .btn-ghost { background: var(--bg-elevated); color: #fff; border: 1px solid var(--border); }
+    .theme-card-btn.active {
+      border-color: var(--crimson-bright);
+      background: var(--crimson-soft);
+      box-shadow: 0 0 14px var(--crimson-soft);
+    }
+
+    .theme-card-btn:active { transform: scale(0.95); }
 
     .switch-row {
       display: flex;
       align-items: center;
       justify-content: space-between;
+      gap: 10px;
       padding: 10px 0;
-      border-bottom: 1px solid rgba(255, 255, 255, 0.06);
+      border-bottom: 1px solid var(--border-soft);
     }
 
     .switch-row:last-child { border-bottom: none; }
@@ -608,160 +1176,301 @@
     .switch { position: relative; width: 46px; height: 24px; flex-shrink: 0; }
     .switch input { opacity: 0; width: 0; height: 0; }
     .slider {
-      position: absolute; inset: 0; background: #2a141b; border: 1px solid var(--border);
-      border-radius: 999px; cursor: pointer; transition: 0.22s var(--ease);
+      position: absolute; inset: 0; background: var(--bg-input); border: 1px solid var(--border);
+      border-radius: 999px; cursor: pointer; transition: 0.24s var(--spring);
     }
     .slider:before {
       content: ""; position: absolute; width: 18px; height: 18px; left: 2px; top: 2px;
-      border-radius: 50%; background: #e5e7eb; transition: 0.22s var(--ease);
+      border-radius: 50%; background: var(--text-secondary); transition: 0.24s var(--spring);
     }
-    input:checked + .slider { background: linear-gradient(135deg, var(--crimson-bright), #9f1239); }
+    input:checked + .slider {
+      background: linear-gradient(135deg, var(--crimson-bright), #9f1239);
+      border-color: var(--crimson-bright);
+    }
     input:checked + .slider:before { transform: translateX(22px); background: #fff; }
 
     .toast {
-      position: fixed; bottom: 16px; left: 50%; transform: translate(-50%, 16px);
-      background: #1d0a10; color: #fff; border: 1px solid var(--crimson-bright);
-      padding: 9px 14px; border-radius: 999px; font-size: 12px; font-weight: 700;
-      opacity: 0; pointer-events: none; transition: 0.22s var(--ease); z-index: 99;
+      position: fixed; bottom: 18px; left: 50%; transform: translate(-50%, 16px);
+      background: var(--bg-card-solid); color: var(--text-main); border: 1px solid var(--crimson-bright);
+      box-shadow: 0 10px 28px rgba(0, 0, 0, 0.5);
+      padding: 9px 16px; border-radius: 999px; font-size: 12px; font-weight: 800;
+      opacity: 0; pointer-events: none; transition: 0.22s var(--spring); z-index: 99;
     }
     .toast.show { opacity: 1; transform: translate(-50%, 0); }
 
     @keyframes fadeIn { from { opacity: 0; transform: translateY(6px); } to { opacity: 1; transform: translateY(0); } }
-    @keyframes pulseGlow { 0%, 100% { transform: scale(1); opacity: 1; } 50% { transform: scale(1.25); opacity: 0.7; } }
   </style>
 </head>
 <body>
+  <!-- Космический фон: звёзды, Марс и миниатюрная орбитальная ракета -->
+  <div class="cosmos-layer" id="cosmosLayer">
+    <div class="starfield"></div>
+    <div class="mars-rig">
+      <div class="mars-ring"></div>
+      <div class="mars-planet"></div>
+      <div class="rocket-orbit-wrap">
+        <svg class="rocket-ship" viewBox="0 0 32 32" fill="none">
+          <path d="M16 3C12.5 8 11 13.5 11 19L16 22L21 19C21 13.5 19.5 8 16 3Z" fill="#FFF5F7" stroke="#FF3B67" stroke-width="1.5"/>
+          <circle cx="16" cy="13" r="2.3" fill="#FF3B67"/>
+          <path d="M11 16L7 21L11.5 20.5" fill="#FF3B67"/>
+          <path d="M21 16L25 21L20.5 20.5" fill="#FF3B67"/>
+          <path d="M13.5 22L16 29L18.5 22" fill="#FFD166"/>
+        </svg>
+      </div>
+    </div>
+  </div>
+
   <div class="app">
     <div class="header">
-      <div>
-        <div class="brand-title"><span class="pulse-dot"></span>CRIMSON CONTROL</div>
-        <div class="brand-sub" id="userLabel">KiPaRA • NFT Hub</div>
+      <div class="brand-left">
+        <div class="brand-emblem">
+          <svg class="svg-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
+            <circle cx="12" cy="12" r="7"/>
+            <ellipse cx="12" cy="12" rx="11" ry="4" transform="rotate(-24 12 12)"/>
+          </svg>
+        </div>
+        <div>
+          <div class="brand-title">KiparaCC <span class="brand-cc-tag">Control Center</span></div>
+          <div class="brand-sub" id="userLabel">KiPaRA · Орбитальный терминал NFT</div>
+        </div>
       </div>
-      <div class="rate-pill" id="rateGramRub">💎 1 GRAM = — ₽</div>
+      <div class="header-right">
+        <div class="rate-pill" id="rateGramRub">
+          <svg class="svg-ico-sm" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2L3 9l9 13 9-13-9-7z"/></svg>
+          <span>1 GRAM = — ₽</span>
+        </div>
+        <button class="mini-icon-btn" type="button" onclick="toggleFullscreen()" title="На весь экран">
+          <svg class="svg-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <path d="M8 3H5a2 2 0 0 0-2 2v3m18 0V5a2 2 0 0 0-2-2h-3m0 18h3a2 2 0 0 0 2-2v-3M3 16v3a2 2 0 0 0 2 2h3"/>
+          </svg>
+        </button>
+      </div>
     </div>
 
     <div class="tabs">
-      <button class="tab-btn active" onclick="switchTab('floors', this)">📉 Маркеты</button>
-      <button class="tab-btn" onclick="switchTab('actions', this)">⚡ Действия</button>
-      <button class="tab-btn" onclick="switchTab('settings', this)">⚙️ Настройки</button>
+      <button class="tab-btn active" onclick="switchTab('floors', this)">
+        <svg class="svg-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+          <circle cx="12" cy="12" r="9"/><path d="M3.6 9h16.8M3.6 15h16.8M12 3a14 14 0 0 1 0 18M12 3a14 14 0 0 0 0 18"/>
+        </svg>
+        Browser NFT
+      </button>
+      <button class="tab-btn" onclick="switchTab('actions', this)">
+        <svg class="svg-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+          <polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/>
+        </svg>
+        Команды
+      </button>
+      <button class="tab-btn" onclick="switchTab('settings', this)">
+        <svg class="svg-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+          <circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 1 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 1 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 1 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9c.26.6.85 1 1.51 1H21a2 2 0 1 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/>
+        </svg>
+        Настройки
+      </button>
     </div>
 
+    <!-- === ЭКРАН 1: BROWSER NFT === -->
     <div id="screen-floors" class="screen active">
-      <input class="col-search-input" id="colSearchInput" type="text" placeholder="🔍 Поиск коллекции (Timeless Book, Plush Pepes...)" oninput="filterCollectionsDropdown()" />
-
+      <!-- Выбор коллекции с PNG и стрелками -->
       <div class="col-nav-row">
-        <button class="icon-btn" type="button" onclick="stepCollection(-1)">←</button>
-        <div class="col-select-wrap">
-          <select class="col-select" id="collectionSelect" onchange="onCollectionChange()"></select>
-        </div>
-        <button class="icon-btn" type="button" onclick="stepCollection(1)">→</button>
+        <button class="nav-step-btn" type="button" onclick="stepCollection(-1)" title="Предыдущая коллекция">
+          <svg class="svg-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M15 18l-6-6 6-6"/></svg>
+        </button>
+
+        <button class="col-trigger" id="colTrigger" type="button" onclick="toggleCollectionDropdown()">
+          <div class="col-trigger-main">
+            <img class="col-png" id="colTriggerImg" src="" alt="" style="display:none;" />
+            <span class="col-trigger-name" id="colTriggerName">Загрузка коллекций...</span>
+          </div>
+          <span class="col-trigger-meta" id="colTriggerMeta"></span>
+          <svg class="svg-ico-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M6 9l6 6 6-6"/></svg>
+        </button>
+
+        <button class="nav-step-btn" type="button" onclick="stepCollection(1)" title="Следующая коллекция">
+          <svg class="svg-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M9 18l6-6-6-6"/></svg>
+        </button>
       </div>
 
+      <!-- Выпадающий список коллекций с поиском и PNG -->
+      <div class="col-dropdown" id="colDropdown">
+        <div class="search-box">
+          <svg class="svg-ico-sm search-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><circle cx="11" cy="11" r="8"/><path d="M21 21l-4.35-4.35"/></svg>
+          <input class="search-input" id="colSearchInput" type="text" placeholder="Поиск коллекции по названию..." oninput="renderCollectionDropdown()" />
+        </div>
+        <div class="col-grid" id="colGrid"></div>
+      </div>
+
+      <!-- Выбранные фильтры -->
       <div class="selected-box" id="selectedBox">
         <div class="selected-head">
-          <span>Выбрано</span>
-          <span class="clear-link" onclick="clearAllFilters()">Очистить выбор</span>
+          <span>Активные фильтры</span>
+          <span class="clear-link" onclick="clearAllFilters()">Сбросить всё</span>
         </div>
         <div class="selected-chips" id="selectedChips"></div>
       </div>
 
+      <!-- 3 фильтра: Модели / Фоны / Узоры -->
       <div class="filter-pills">
         <button class="filter-pill" id="pill-models" type="button" onclick="toggleDrawer('models')">
-          <span id="lbl-models">Все модели</span><span>▾</span>
+          <span id="lbl-models">Все модели</span>
+          <svg class="svg-ico-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M6 9l6 6 6-6"/></svg>
         </button>
         <button class="filter-pill" id="pill-backdrops" type="button" onclick="toggleDrawer('backdrops')">
-          <span id="lbl-backdrops">Все фоны</span><span>▾</span>
+          <span id="lbl-backdrops">Все фоны</span>
+          <svg class="svg-ico-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M6 9l6 6 6-6"/></svg>
         </button>
         <button class="filter-pill" id="pill-symbols" type="button" onclick="toggleDrawer('symbols')">
-          <span id="lbl-symbols">Все узоры</span><span>▾</span>
+          <span id="lbl-symbols">Все узоры</span>
+          <svg class="svg-ico-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M6 9l6 6 6-6"/></svg>
         </button>
       </div>
 
+      <!-- Панель выбора: Модели (по цене: Дорогие/Средние/Дешёвые) | Фоны и Узоры (по редкости + динамический флур) -->
       <div class="attr-drawer" id="attrDrawer">
-        <input class="attr-search" id="attrSearch" type="text" placeholder="🔍 Поиск по названию..." oninput="renderAttrDrawer()" />
+        <div class="drawer-toolbar">
+          <div class="search-box">
+            <svg class="svg-ico-sm search-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><circle cx="11" cy="11" r="8"/><path d="M21 21l-4.35-4.35"/></svg>
+            <input class="search-input" id="attrSearch" type="text" placeholder="Поиск..." oninput="onAttrSearchInput()" />
+          </div>
+          <div class="sort-toggle" id="modelSortToggle" style="display:none;">
+            <button class="sort-btn active" id="sortDescBtn" type="button" onclick="setModelSort('desc')">Сначала дорогие</button>
+            <button class="sort-btn" id="sortAscBtn" type="button" onclick="setModelSort('asc')">Сначала дешёвые</button>
+          </div>
+        </div>
         <div class="attr-groups-scroll" id="attrGroupsContainer"></div>
       </div>
 
+      <!-- 4 Линейки маркетов -->
       <div class="market-lanes">
         <div class="market-lane active-market">
           <div class="lane-header">
             <div class="lane-title"><span class="lane-dot online"></span>Marketapp</div>
             <div class="lane-controls">
               <span class="lane-badge live" id="marketappCount">LIVE</span>
-              <button class="scroll-btn" type="button" onclick="scrollLane('lane-marketapp', -1)">‹</button>
-              <button class="scroll-btn" type="button" onclick="scrollLane('lane-marketapp', 1)">›</button>
+              <button class="scroll-btn" type="button" onclick="nudgeLane('lane-marketapp', -1)">‹</button>
+              <button class="scroll-btn" type="button" onclick="nudgeLane('lane-marketapp', 1)">›</button>
             </div>
           </div>
           <div class="gifts-strip" id="lane-marketapp">
-            <div class="lane-empty">Загружаю NFT...</div>
+            <div class="lane-empty">Синхронизация витрины NFT...</div>
           </div>
         </div>
 
         <div class="market-lane">
           <div class="lane-header">
             <div class="lane-title"><span class="lane-dot offline"></span>MRKT</div>
-            <span class="lane-badge soon">Скоро</span>
+            <span class="lane-badge soon">Ожидание модуля</span>
           </div>
-          <div class="gifts-strip"><div class="lane-empty">MRKT — скоро подключим</div></div>
+          <div class="gifts-strip" id="lane-mrkt">
+            <div class="lane-empty">Шлюз MRKT зарезервирован под подключение</div>
+          </div>
         </div>
 
         <div class="market-lane">
           <div class="lane-header">
             <div class="lane-title"><span class="lane-dot offline"></span>Portals</div>
-            <span class="lane-badge soon">Скоро</span>
+            <span class="lane-badge soon">Ожидание модуля</span>
           </div>
-          <div class="gifts-strip"><div class="lane-empty">Portals — скоро подключим</div></div>
+          <div class="gifts-strip" id="lane-portals">
+            <div class="lane-empty">Шлюз Portals зарезервирован под подключение</div>
+          </div>
         </div>
 
         <div class="market-lane">
           <div class="lane-header">
             <div class="lane-title"><span class="lane-dot offline"></span>Telegram Market</div>
-            <span class="lane-badge soon">Скоро</span>
+            <span class="lane-badge soon">Ожидание модуля</span>
           </div>
-          <div class="gifts-strip"><div class="lane-empty">Маркет ТГ — скоро подключим</div></div>
+          <div class="gifts-strip" id="lane-telegram">
+            <div class="lane-empty">Шлюз Telegram Market зарезервирован под подключение</div>
+          </div>
         </div>
       </div>
     </div>
 
+    <!-- === ЭКРАН 2: КОМАНДЫ БОТА === -->
     <div id="screen-actions" class="screen">
-      <div class="card">
-        <div class="card-title">🚀 Быстрый запуск в боте</div>
-        <div style="display:flex; flex-direction:column; gap:8px;">
-          <button class="btn btn-primary" onclick="sendAction('scan_floors', { market: 'ALL' })">🔄 Обновить флуры в боте</button>
-          <button class="btn btn-ghost" onclick="sendAction('open_floors_menu', {})">📋 Открыть флуры в боте</button>
-          <button class="btn btn-ghost" onclick="sendAction('open_missing_nft', {})">🆕 Выставить отсутствующие NFT</button>
-          <button class="btn btn-ghost" onclick="sendAction('open_mass_preview', {})">🖼 Авто-смена превью</button>
-          <button class="btn btn-ghost" onclick="sendAction('open_lots_menu', {})">📦 Категории и лоты</button>
-          <button class="btn btn-ghost" onclick="sendAction('check_chats_now', {})">💬 Проверить чаты сейчас</button>
+      <div class="grid-2">
+        <div class="card">
+          <div class="card-title"><span class="accent-bar"></span>Синхронизация NFT</div>
+          <div style="display:flex; flex-direction:column; gap:8px;">
+            <button class="btn btn-primary" onclick="sendAction('scan_floors', { market: 'ALL' })">
+              <svg class="svg-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M23 4v6h-6M1 20v-6h6"/><path d="M3.51 9a9 9 0 0 1 14.85-3.36L23 10M1 14l4.64 4.36A9 9 0 0 0 20.49 15"/></svg>
+              Обновить флуры в боте
+            </button>
+            <button class="btn btn-ghost" onclick="sendAction('open_floors_menu', {})">
+              <svg class="svg-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="3"/><path d="M8 9h8M8 13h8M8 17h5"/></svg>
+              Открыть сводку в чате
+            </button>
+          </div>
+        </div>
+
+        <div class="card">
+          <div class="card-title"><span class="accent-bar"></span>Управление Playerok</div>
+          <div style="display:flex; flex-direction:column; gap:8px;">
+            <button class="btn btn-ghost" onclick="sendAction('open_missing_nft', {})">Выставить отсутствующие NFT</button>
+            <button class="btn btn-ghost" onclick="sendAction('open_mass_preview', {})">Авто-смена превью</button>
+            <button class="btn btn-ghost" onclick="sendAction('open_lots_menu', {})">Категории и лоты</button>
+            <button class="btn btn-ghost" onclick="sendAction('check_chats_now', {})">Проверить непрочитанные чаты</button>
+          </div>
         </div>
       </div>
     </div>
 
+    <!-- === ЭКРАН 3: НАСТРОЙКИ (РАЗДЕЛЕНЫ НА ИНТЕРФЕЙС И БОТА KIPARACC) === -->
     <div id="screen-settings" class="screen">
-      <div class="card">
-        <div class="card-title">⚙️ Параметры автоматизации</div>
-        <div class="switch-row">
-          <div>
-            <div style="font-weight:700; font-size:13px;">Авто-повтор при ошибках</div>
-            <div style="font-size:11px; color:var(--text-muted);">Ретраи при замене превью</div>
+      <div class="grid-2">
+        <!-- Блок 1: Внешний вид приложения -->
+        <div class="card">
+          <div class="card-title"><span class="accent-bar"></span>Интерфейс KiparaCC</div>
+          <div style="font-size:11px; color:var(--text-muted); margin-bottom:8px; font-weight:700;">Оформление терминала</div>
+          <div class="theme-selector">
+            <button class="theme-card-btn active" id="themeDarkBtn" type="button" onclick="applyTheme('dark')">
+              <svg class="svg-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
+              Тёмная тема
+            </button>
+            <button class="theme-card-btn" id="themeBrightBtn" type="button" onclick="applyTheme('bright')">
+              <svg class="svg-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="5"/><path d="M12 1v2M12 21v2M4.22 4.22l1.42 1.42M18.36 18.36l1.42 1.42M1 12h2M21 12h2M4.22 19.78l1.42-1.42M18.36 5.64l1.42-1.42"/></svg>
+              Яркая тема
+            </button>
           </div>
-          <label class="switch">
-            <input type="checkbox" id="optRetry" checked onchange="syncSettings()" />
-            <span class="slider"></span>
-          </label>
-        </div>
-        <div class="switch-row">
-          <div>
-            <div style="font-weight:700; font-size:13px;">Автоответчик Playerok</div>
-            <div style="font-size:11px; color:var(--text-muted);">Ответы в непрочитанных чатах</div>
+          <div class="switch-row">
+            <div>
+              <div style="font-weight:800; font-size:12.5px;">Орбита Марса и ракета</div>
+              <div style="font-size:11px; color:var(--text-muted);">Фоновая космическая анимация</div>
+            </div>
+            <label class="switch">
+              <input type="checkbox" id="optMars" checked onchange="toggleMarsVisual()" />
+              <span class="slider"></span>
+            </label>
           </div>
-          <label class="switch">
-            <input type="checkbox" id="optAr" onchange="syncSettings()" />
-            <span class="slider"></span>
-          </label>
         </div>
-        <div style="margin-top:10px;">
-          <button class="btn btn-primary" onclick="syncSettings()">💾 Сохранить в бот</button>
+
+        <!-- Блок 2: Настройки бота (KiparaCC) -->
+        <div class="card">
+          <div class="card-title"><span class="accent-bar"></span>Настройки бота (KiparaCC)</div>
+          <div class="switch-row">
+            <div>
+              <div style="font-weight:800; font-size:12.5px;">Авто-повтор при ошибках</div>
+              <div style="font-size:11px; color:var(--text-muted);">Повторные попытки при замене превью</div>
+            </div>
+            <label class="switch">
+              <input type="checkbox" id="optRetry" checked onchange="syncSettings()" />
+              <span class="slider"></span>
+            </label>
+          </div>
+          <div class="switch-row">
+            <div>
+              <div style="font-weight:800; font-size:12.5px;">Автоответчик Playerok</div>
+              <div style="font-size:11px; color:var(--text-muted);">Автоматические ответы в чатах</div>
+            </div>
+            <label class="switch">
+              <input type="checkbox" id="optAr" onchange="syncSettings()" />
+              <span class="slider"></span>
+            </label>
+          </div>
+          <div style="margin-top:12px;">
+            <button class="btn btn-primary" onclick="syncSettings()">Сохранить параметры бота</button>
+          </div>
         </div>
       </div>
     </div>
@@ -774,23 +1483,132 @@
     if (tg) {
       tg.ready();
       tg.expand();
-      tg.setHeaderColor("#080506");
-      tg.setBackgroundColor("#080506");
+      try {
+        if (typeof tg.requestFullscreen === "function") tg.requestFullscreen();
+      } catch (e) {}
     }
 
     const params = new URLSearchParams(window.location.search);
-    document.getElementById("userLabel").textContent = `${params.get("user") || "KiPaRA"} • Лотов: ${Number(params.get("lots") || 0)}`;
+    document.getElementById("userLabel").textContent =
+      `${params.get("user") || "KiPaRA"} · Лотов в кеше: ${Number(params.get("lots") || 0)}`;
     document.getElementById("optAr").checked = params.get("ar") === "1";
+
+    // Палитра фонов Telegram Gift для цветных превью
+    const BACKDROP_PALETTE = {
+      "onyx black": ["#2e2e36", "#0b0b0f"],
+      "black": ["#26262e", "#09090d"],
+      "obsidian": ["#312a3d", "#0f0c14"],
+      "midnight blue": ["#294270", "#101a33"],
+      "sapphire": ["#2c65b8", "#132c59"],
+      "cobalt blue": ["#2e5fe0", "#152b6e"],
+      "amber": ["#f59e0b", "#92400e"],
+      "gold": ["#fbbf24", "#9a6700"],
+      "crimson": ["#e11d48", "#6d0a23"],
+      "ruby": ["#dc2626", "#7f1d1d"],
+      "emerald": ["#10b981", "#065f46"],
+      "mint green": ["#4ade80", "#166534"],
+      "jade green": ["#34d399", "#065f46"],
+      "lavender": ["#a78bfa", "#4c1d95"],
+      "purple": ["#9333ea", "#4c1d95"],
+      "violet": ["#8b5cf6", "#3b0764"],
+      "coral red": ["#fb7185", "#9f1239"],
+      "rose": ["#f43f5e", "#881337"],
+      "aquamarine": ["#2dd4bf", "#115e59"],
+      "turquoise": ["#06b6d4", "#155e75"],
+      "sky blue": ["#38bdf8", "#075985"],
+      "silver": ["#cbd5e1", "#475569"],
+      "steel grey": ["#94a3b8", "#334155"],
+      "ivory": ["#fef3c7", "#b45309"],
+      "cyberpunk": ["#ec4899", "#312e81"],
+      "neon": ["#22d3ee", "#7e22ce"],
+      "copper": ["#d97706", "#78350f"],
+      "bronze": ["#b45309", "#451a03"],
+      "olive": ["#84cc16", "#3f6212"],
+      "peach": ["#fdba74", "#c2410c"],
+      "burgundy": ["#9f1239", "#4c0519"],
+      "indigo": ["#6366f1", "#312e81"]
+    };
+
+    function getBackdropGradient(name, rawColor) {
+      if (rawColor) return `radial-gradient(circle at 35% 30%, ${rawColor}, #14080d)`;
+      const key = String(name || "").toLowerCase().trim();
+      for (const [k, pair] of Object.entries(BACKDROP_PALETTE)) {
+        if (key.includes(k)) return `radial-gradient(circle at 32% 30%, ${pair[0]}, ${pair[1]})`;
+      }
+      let h = 0;
+      for (let i = 0; i < key.length; i++) h = (h * 31 + key.charCodeAt(i)) % 360;
+      return `radial-gradient(circle at 32% 30%, hsl(${h}, 68%, 55%), hsl(${(h + 22) % 360}, 62%, 22%))`;
+    }
 
     let floorsData = {};
     let allCollectionNames = [];
+    let currentCollection = "";
     let gramRubRate = 0;
-    let activeDrawer = null;
+    let activeDrawer = null; // 'models' | 'backdrops' | 'symbols' | null
+    let modelSortDir = "desc"; // 'desc' (дорогие сначала) | 'asc' (дешёвые сначала)
+    let searchState = { models: "", backdrops: "", symbols: "" };
     let selected = { models: new Set(), backdrops: new Set(), symbols: new Set() };
     let didDrag = false;
+    const laneControllers = {};
+
+    // === ТЕМЫ И КОСМОС ===
+    function applyTheme(theme) {
+      const t = theme === "bright" ? "bright" : "dark";
+      document.documentElement.setAttribute("data-theme", t);
+      localStorage.setItem("kiparacc_theme", t);
+      document.getElementById("themeDarkBtn").classList.toggle("active", t === "dark");
+      document.getElementById("themeBrightBtn").classList.toggle("active", t === "bright");
+      if (tg) {
+        const bg = t === "bright" ? "#fff1f4" : "#16090f";
+        try {
+          tg.setHeaderColor(bg);
+          tg.setBackgroundColor(bg);
+        } catch (e) {}
+      }
+    }
+
+    function toggleMarsVisual() {
+      const enabled = document.getElementById("optMars").checked;
+      localStorage.setItem("kiparacc_mars", enabled ? "1" : "0");
+      document.getElementById("cosmosLayer").classList.toggle("mars-hidden", !enabled);
+    }
+
+    function toggleFullscreen() {
+      if (tg) {
+        try {
+          if (tg.isFullscreen && typeof tg.exitFullscreen === "function") {
+            tg.exitFullscreen();
+          } else if (typeof tg.requestFullscreen === "function") {
+            tg.requestFullscreen();
+          } else {
+            tg.expand();
+          }
+          return;
+        } catch (e) {}
+      }
+      if (!document.fullscreenElement) {
+        document.documentElement.requestFullscreen?.().catch(() => {});
+      } else {
+        document.exitFullscreen?.().catch(() => {});
+      }
+    }
+
+    // Инициализация сохранённых настроек интерфейса
+    applyTheme(localStorage.getItem("kiparacc_theme") || "dark");
+    const marsSaved = localStorage.getItem("kiparacc_mars");
+    if (marsSaved === "0") {
+      document.getElementById("optMars").checked = false;
+      document.getElementById("cosmosLayer").classList.add("mars-hidden");
+    }
 
     function fmtNum(n) {
       return Math.round(n).toString().replace(/\B(?=(\d{3})+(?!\d))/g, " ");
+    }
+
+    function fmtGram(n) {
+      if (n == null || isNaN(n)) return "—";
+      if (n >= 100) return Number(n.toFixed(1)).toString();
+      return Number(n.toFixed(2)).toString();
     }
 
     function escapeHtml(str) {
@@ -817,37 +1635,82 @@
       if (tg && tg.HapticFeedback) tg.HapticFeedback.selectionChanged();
     }
 
-    function scrollLane(id, dir) {
-      const el = document.getElementById(id);
-      if (el) el.scrollBy({ left: dir * 280, behavior: "smooth" });
-    }
-
-    function setupStripInteractions(stripId) {
+    // === ПЛАВНЫЙ 60FPS ИНЕРЦИОННЫЙ СКРОЛЛ ДЛЯ ЛИНЕЕК МАРКЕТОВ ===
+    function setupSmoothLane(stripId) {
       const el = document.getElementById(stripId);
       if (!el) return;
-      el.addEventListener("wheel", (e) => {
-        if (Math.abs(e.deltaY) > Math.abs(e.deltaX)) {
-          e.preventDefault();
-          el.scrollLeft += e.deltaY * 1.15;
+
+      const state = { target: 0, animating: false, isDown: false, startX: 0, startScroll: 0 };
+
+      function animate() {
+        const diff = state.target - el.scrollLeft;
+        if (Math.abs(diff) < 0.6) {
+          el.scrollLeft = state.target;
+          state.animating = false;
+          return;
         }
+        el.scrollLeft += diff * 0.24;
+        requestAnimationFrame(animate);
+      }
+
+      function scrollToTarget(newTarget) {
+        const maxScroll = Math.max(0, el.scrollWidth - el.clientWidth);
+        state.target = Math.max(0, Math.min(maxScroll, newTarget));
+        if (!state.animating) {
+          state.animating = true;
+          requestAnimationFrame(animate);
+        }
+      }
+
+      el.addEventListener("wheel", (e) => {
+        if (el.scrollWidth <= el.clientWidth) return;
+        const delta = Math.abs(e.deltaY) >= Math.abs(e.deltaX) ? e.deltaY : e.deltaX;
+        if (delta === 0) return;
+        e.preventDefault();
+        if (!state.animating) state.target = el.scrollLeft;
+        scrollToTarget(state.target + delta * 1.9);
       }, { passive: false });
 
-      let isDown = false, startX = 0, startScroll = 0;
       el.addEventListener("mousedown", (e) => {
-        isDown = true; didDrag = false; startX = e.pageX; startScroll = el.scrollLeft;
+        state.isDown = true;
+        state.animating = false;
+        didDrag = false;
+        state.startX = e.pageX;
+        state.startScroll = el.scrollLeft;
+        state.target = el.scrollLeft;
         el.classList.add("dragging");
       });
+
       window.addEventListener("mousemove", (e) => {
-        if (!isDown) return;
-        const dx = e.pageX - startX;
-        if (Math.abs(dx) > 6) didDrag = true;
-        el.scrollLeft = startScroll - dx;
+        if (!state.isDown) return;
+        const dx = e.pageX - state.startX;
+        if (Math.abs(dx) > 5) didDrag = true;
+        el.scrollLeft = state.startScroll - dx;
+        state.target = el.scrollLeft;
       });
+
       window.addEventListener("mouseup", () => {
-        if (!isDown) return;
-        isDown = false; el.classList.remove("dragging");
+        if (!state.isDown) return;
+        state.isDown = false;
+        el.classList.remove("dragging");
         setTimeout(() => { didDrag = false; }, 50);
       });
+
+      laneControllers[stripId] = {
+        nudge(dir) {
+          if (!state.animating) state.target = el.scrollLeft;
+          scrollToTarget(state.target + dir * 420);
+        },
+        reset() {
+          state.animating = false;
+          state.target = 0;
+          el.scrollLeft = 0;
+        }
+      };
+    }
+
+    function nudgeLane(id, dir) {
+      if (laneControllers[id]) laneControllers[id].nudge(dir);
     }
 
     function openExternal(url, title) {
@@ -857,9 +1720,10 @@
       else window.open(url, "_blank");
     }
 
+    // === КУРС GRAM -> RUB ===
     function updateRateBadge() {
-      const el = document.getElementById("rateGramRub");
-      el.textContent = gramRubRate > 0 ? `💎 1 GRAM = ${gramRubRate.toFixed(1)} ₽` : "💎 1 GRAM = — ₽";
+      const span = document.querySelector("#rateGramRub span");
+      span.textContent = gramRubRate > 0 ? `1 GRAM = ${gramRubRate.toFixed(1)} ₽` : "1 GRAM = — ₽";
     }
 
     async function fetchLiveGramRate() {
@@ -876,6 +1740,7 @@
       } catch (e) {}
     }
 
+    // === ЗАГРУЗКА КЭША ===
     async function loadFloorsCache() {
       try {
         const resp = await fetch(`./floors_cache.json?t=${Date.now()}`);
@@ -889,44 +1754,113 @@
         floorsData = {};
       }
       allCollectionNames = Object.keys(floorsData).filter(k => !k.startsWith("_")).sort();
-      filterCollectionsDropdown();
+      if (allCollectionNames.length) {
+        selectCollection(allCollectionNames[0], false);
+      } else {
+        document.getElementById("colTriggerName").textContent = "Нет данных кэша";
+        renderAllLanes();
+      }
+      renderCollectionDropdown();
       fetchLiveGramRate();
     }
 
-    function filterCollectionsDropdown() {
+    function getCollectionIcon(colName) {
+      const col = floorsData[colName];
+      if (!col) return "";
+      if (col.icon) return col.icon;
+      const models = col.models || {};
+      for (const m of Object.values(models)) {
+        if (m.attr_image) return m.attr_image;
+      }
+      return "";
+    }
+
+    function getCollectionBaseFloor(colName) {
+      const col = floorsData[colName];
+      if (!col) return 0;
+      if (col.floor_ton) return Number(col.floor_ton);
+      const vals = Object.values(col.models || {}).map(m => Number(m.floor_ton || 0)).filter(v => v > 0);
+      return vals.length ? Math.min(...vals) : 0;
+    }
+
+    function toggleCollectionDropdown() {
+      const dd = document.getElementById("colDropdown");
+      const trig = document.getElementById("colTrigger");
+      const isOpen = dd.classList.toggle("open");
+      trig.classList.toggle("open", isOpen);
+      if (isOpen) {
+        renderCollectionDropdown();
+        setTimeout(() => document.getElementById("colSearchInput").focus(), 40);
+      }
+    }
+
+    function renderCollectionDropdown() {
+      const grid = document.getElementById("colGrid");
       const q = document.getElementById("colSearchInput").value.trim().toLowerCase();
-      const sel = document.getElementById("collectionSelect");
-      const prev = sel.value;
-      const filtered = allCollectionNames.filter(n => !q || n.toLowerCase().includes(q));
-      if (!filtered.length) {
-        sel.innerHTML = `<option value="">Коллекция не найдена</option>`;
-        renderAllLanes();
+      const list = allCollectionNames.filter(n => !q || n.toLowerCase().includes(q));
+      if (!list.length) {
+        grid.innerHTML = `<div class="lane-empty" style="grid-column:1/-1;">Коллекция не найдена</div>`;
         return;
       }
-      sel.innerHTML = filtered.map(n => `<option value="${escapeHtml(n)}">${escapeHtml(n)}</option>`).join("");
-      if (filtered.includes(prev)) sel.value = prev;
-      onCollectionChange();
+      grid.innerHTML = list.map(name => {
+        const icon = getCollectionIcon(name);
+        const floor = getCollectionBaseFloor(name);
+        const isActive = name === currentCollection;
+        return `
+          <div class="col-option ${isActive ? 'active' : ''}" data-col="${escapeHtml(name)}">
+            ${icon ? `<img class="col-png" src="${escapeHtml(icon)}" loading="lazy" alt="" />` : `<div class="col-png" style="background:var(--crimson-soft);"></div>`}
+            <div class="col-option-info">
+              <div class="col-option-name">${escapeHtml(name)}</div>
+              <div class="col-option-floor">${floor > 0 ? `от ${fmtGram(floor)} GRAM` : "—"}</div>
+            </div>
+          </div>
+        `;
+      }).join("");
     }
 
-    function stepCollection(dir) {
-      const sel = document.getElementById("collectionSelect");
-      if (!sel.options.length) return;
-      const nextIdx = (sel.selectedIndex + dir + sel.options.length) % sel.options.length;
-      sel.selectedIndex = nextIdx;
-      onCollectionChange();
-    }
+    document.getElementById("colGrid").addEventListener("click", (e) => {
+      const opt = e.target.closest(".col-option");
+      if (!opt) return;
+      selectCollection(opt.dataset.col, true);
+    });
 
-    function onCollectionChange() {
+    function selectCollection(colName, closeDd = true) {
+      currentCollection = colName;
+      const icon = getCollectionIcon(colName);
+      const floor = getCollectionBaseFloor(colName);
+      const imgEl = document.getElementById("colTriggerImg");
+      if (icon) {
+        imgEl.src = icon;
+        imgEl.style.display = "block";
+      } else {
+        imgEl.style.display = "none";
+      }
+      document.getElementById("colTriggerName").textContent = colName || "Выберите коллекцию";
+      document.getElementById("colTriggerMeta").textContent = floor > 0 ? `от ${fmtGram(floor)} GRAM` : "";
+
+      if (closeDd) {
+        document.getElementById("colDropdown").classList.remove("open");
+        document.getElementById("colTrigger").classList.remove("open");
+      }
+
       selected = { models: new Set(), backdrops: new Set(), symbols: new Set() };
+      searchState = { models: "", backdrops: "", symbols: "" };
       document.getElementById("attrSearch").value = "";
       updateFilterPills();
       renderSelectedChips();
       if (activeDrawer) renderAttrDrawer();
-      const lane = document.getElementById("lane-marketapp");
-      if (lane) lane.scrollLeft = 0;
+      if (laneControllers["lane-marketapp"]) laneControllers["lane-marketapp"].reset();
       renderAllLanes();
     }
 
+    function stepCollection(dir) {
+      if (!allCollectionNames.length) return;
+      const idx = allCollectionNames.indexOf(currentCollection);
+      const next = (idx + dir + allCollectionNames.length) % allCollectionNames.length;
+      selectCollection(allCollectionNames[next], true);
+    }
+
+    // === ФИЛЬТРЫ (МОДЕЛИ / ФОНЫ / УЗОРЫ) ===
     function clearAllFilters() {
       selected = { models: new Set(), backdrops: new Set(), symbols: new Set() };
       updateFilterPills();
@@ -937,23 +1871,46 @@
 
     function toggleDrawer(type) {
       const drawer = document.getElementById("attrDrawer");
+      const sortToggle = document.getElementById("modelSortToggle");
+      const searchEl = document.getElementById("attrSearch");
+      const placeholders = {
+        models: "Поиск модели по названию...",
+        backdrops: "Поиск фона по названию...",
+        symbols: "Поиск узора по названию..."
+      };
+
       if (activeDrawer === type) {
         activeDrawer = null;
         drawer.classList.remove("open");
       } else {
         activeDrawer = type;
-        document.getElementById("attrSearch").value = "";
+        searchEl.placeholder = placeholders[type];
+        searchEl.value = searchState[type] || "";
+        sortToggle.style.display = type === "models" ? "inline-flex" : "none";
         drawer.classList.add("open");
         renderAttrDrawer();
       }
       updateFilterPills();
     }
 
+    function onAttrSearchInput() {
+      if (!activeDrawer) return;
+      searchState[activeDrawer] = document.getElementById("attrSearch").value;
+      renderAttrDrawer();
+    }
+
+    function setModelSort(dir) {
+      modelSortDir = dir;
+      document.getElementById("sortDescBtn").classList.toggle("active", dir === "desc");
+      document.getElementById("sortAscBtn").classList.toggle("active", dir === "asc");
+      if (activeDrawer === "models") renderAttrDrawer();
+    }
+
     function updateFilterPills() {
       const labels = {
-        models: selected.models.size ? `${selected.models.size} моделей` : "Все модели",
-        backdrops: selected.backdrops.size ? `${selected.backdrops.size} фонов` : "Все фоны",
-        symbols: selected.symbols.size ? `${selected.symbols.size} узоров` : "Все узоры",
+        models: selected.models.size ? `Модели (${selected.models.size})` : "Все модели",
+        backdrops: selected.backdrops.size ? `Фоны (${selected.backdrops.size})` : "Все фоны",
+        symbols: selected.symbols.size ? `Узоры (${selected.symbols.size})` : "Все узоры",
       };
       ["models", "backdrops", "symbols"].forEach(t => {
         document.getElementById(`lbl-${t}`).textContent = labels[t];
@@ -967,9 +1924,9 @@
       const box = document.getElementById("selectedBox");
       const wrap = document.getElementById("selectedChips");
       const items = [];
-      selected.models.forEach(v => items.push({ type: "models", label: `🎁 ${v}`, val: v }));
-      selected.backdrops.forEach(v => items.push({ type: "backdrops", label: `🎨 ${v}`, val: v }));
-      selected.symbols.forEach(v => items.push({ type: "symbols", label: `✨ ${v}`, val: v }));
+      selected.models.forEach(v => items.push({ type: "models", prefix: "Модель", val: v }));
+      selected.backdrops.forEach(v => items.push({ type: "backdrops", prefix: "Фон", val: v }));
+      selected.symbols.forEach(v => items.push({ type: "symbols", prefix: "Узор", val: v }));
 
       if (!items.length) {
         box.classList.remove("has-items");
@@ -978,56 +1935,138 @@
       }
       box.classList.add("has-items");
       wrap.innerHTML = items.map(it =>
-        `<span class="sel-chip" onclick="toggleAttrItem('${it.type}', '${escapeHtml(it.val).replace(/'/g, "\\'")}')">${escapeHtml(it.label)} ✕</span>`
+        `<span class="sel-chip" data-type="${it.type}" data-val="${escapeHtml(it.val)}">${it.prefix}: ${escapeHtml(it.val)} ×</span>`
       ).join("");
     }
+
+    document.getElementById("selectedChips").addEventListener("click", (e) => {
+      const chip = e.target.closest(".sel-chip");
+      if (!chip) return;
+      toggleAttrItem(chip.dataset.type, chip.dataset.val);
+    });
 
     function toggleAttrItem(type, val) {
       if (selected[type].has(val)) selected[type].delete(val);
       else selected[type].add(val);
       updateFilterPills();
       renderSelectedChips();
-      if (activeDrawer === type) renderAttrDrawer();
+      if (activeDrawer) renderAttrDrawer();
       renderAllLanes();
     }
 
-    function toggleRarityGroup(type, namesJson) {
-      const names = JSON.parse(decodeURIComponent(namesJson));
-      const allSelected = names.every(n => selected[type].has(n));
-      names.forEach(n => {
-        if (allSelected) selected[type].delete(n);
-        else selected[type].add(n);
-      });
-      updateFilterPills();
-      renderSelectedChips();
-      renderAttrDrawer();
-      renderAllLanes();
+    // Динамический расчёт флура фона / узора для выбранной коллекции и модели
+    function getDynamicAttrFloor(attrInfo) {
+      const colObj = floorsData[currentCollection] || {};
+      const baseFloor = getCollectionBaseFloor(currentCollection);
+      const attrFloor = Number(attrInfo.floor_ton || 0);
+
+      if (selected.models.size === 0) {
+        return attrFloor > 0 ? attrFloor : null;
+      }
+
+      const modelsObj = colObj.models || {};
+      const selModelFloors = Array.from(selected.models)
+        .map(m => Number((modelsObj[m] && modelsObj[m].floor_ton) || 0))
+        .filter(v => v > 0);
+
+      if (!selModelFloors.length) return attrFloor > 0 ? attrFloor : null;
+
+      const minSelModelFloor = Math.min(...selModelFloors);
+      if (attrFloor <= 0) return minSelModelFloor;
+
+      const modelPremium = Math.max(0, minSelModelFloor - baseFloor);
+      const attrPremium = Math.max(0, attrFloor - baseFloor);
+      const combined = baseFloor + modelPremium + attrPremium;
+      return Math.max(minSelModelFloor, attrFloor, combined);
     }
 
     function renderAttrDrawer() {
       const container = document.getElementById("attrGroupsContainer");
-      const colName = document.getElementById("collectionSelect").value;
-      const colObj = floorsData[colName] || {};
+      const colObj = floorsData[currentCollection] || {};
       const sourceObj = colObj[activeDrawer] || {};
-      const q = document.getElementById("attrSearch").value.trim().toLowerCase();
+      const q = (searchState[activeDrawer] || "").trim().toLowerCase();
 
       const entries = Object.entries(sourceObj)
-        .filter(([name]) => !q || name.toLowerCase().includes(q));
+        .filter(([name]) => !q || name.toLowerCase().includes(q))
+        .map(([name, info]) => ({ name, ...info }));
 
       if (!entries.length) {
-        container.innerHTML = `<div class="lane-empty">Нет данных (обнови floors_cache.json)</div>`;
+        container.innerHTML = `<div class="lane-empty">Ничего не найдено</div>`;
         return;
       }
 
+      // 1) МОДЕЛИ: без редкости — разделены по ценовым категориям (Дорогие / Средние / Дешёвые)
+      if (activeDrawer === "models") {
+        const sortedAsc = [...entries].sort((a, b) => (a.floor_ton ?? 0) - (b.floor_ton ?? 0));
+        const len = sortedAsc.length;
+        const cutLow = Math.max(1, Math.floor(len * 0.35));
+        const cutMid = Math.max(cutLow, Math.floor(len * 0.75));
+
+        const lowTier = sortedAsc.slice(0, cutLow);
+        const midTier = sortedAsc.slice(cutLow, cutMid);
+        const highTier = sortedAsc.slice(cutMid);
+
+        let tiers = [
+          { key: "high", title: "Дорогие", cls: "", items: highTier },
+          { key: "mid",  title: "Средние", cls: "tier-mid", items: midTier },
+          { key: "low",  title: "Дешёвые", cls: "tier-low", items: lowTier },
+        ];
+
+        if (modelSortDir === "asc") {
+          tiers = tiers.reverse();
+        }
+
+        container.innerHTML = tiers.filter(t => t.items.length > 0).map(tier => {
+          const ordered = [...tier.items].sort((a, b) =>
+            modelSortDir === "desc"
+              ? (b.floor_ton ?? 0) - (a.floor_ton ?? 0)
+              : (a.floor_ton ?? 999999) - (b.floor_ton ?? 999999)
+          );
+          const groupNames = encodeURIComponent(JSON.stringify(ordered.map(x => x.name)));
+
+          const tilesHtml = ordered.map(it => {
+            const isSel = selected.models.has(it.name);
+            const pngSrc = it.attr_image || it.image || "";
+            return `
+              <div class="attr-tile ${isSel ? 'selected' : ''}" data-type="models" data-val="${escapeHtml(it.name)}">
+                <div class="attr-img-box">
+                  ${pngSrc ? `<img src="${escapeHtml(pngSrc)}" loading="lazy" alt="" onerror="this.remove()" />` : ""}
+                </div>
+                <div class="attr-name" title="${escapeHtml(it.name)}">${escapeHtml(it.name)}</div>
+                <div class="attr-price">${escapeHtml(it.floor_display || "—")} G</div>
+              </div>
+            `;
+          }).join("");
+
+          return `
+            <div class="tier-group">
+              <div class="tier-head">
+                <div class="tier-title-wrap">
+                  <span class="tier-badge ${tier.cls}">${tier.title}</span>
+                  <span class="select-all-btn" data-type="models" data-names="${groupNames}">Выбрать все</span>
+                </div>
+                <span>${ordered.length} мод.</span>
+              </div>
+              <div class="attr-grid">${tilesHtml}</div>
+            </div>
+          `;
+        }).join("");
+        return;
+      }
+
+      // 2) ФОНЫ И УЗОРЫ: от самых редких к обычным + динамический флур под выбранную модель
       const groups = {};
-      entries.forEach(([name, info]) => {
-        const percStr = String(info.perc || "?");
+      entries.forEach(it => {
+        const percStr = String(it.perc || "?");
         if (!groups[percStr]) groups[percStr] = [];
-        groups[percStr].push({ name, ...info });
+        groups[percStr].push({
+          ...it,
+          dynFloor: getDynamicAttrFloor(it)
+        });
       });
 
       const sortedPercKeys = Object.keys(groups).sort((a, b) => {
-        const na = parseFloat(a); const nb = parseFloat(b);
+        const na = parseFloat(a), nb = parseFloat(b);
         if (isNaN(na) && isNaN(nb)) return a.localeCompare(b);
         if (isNaN(na)) return 1;
         if (isNaN(nb)) return -1;
@@ -1035,31 +2074,36 @@
       });
 
       container.innerHTML = sortedPercKeys.map(perc => {
-        const list = groups[perc].sort((a, b) => (a.floor_ton ?? 999999) - (b.floor_ton ?? 999999));
-        const namesEncoded = encodeURIComponent(JSON.stringify(list.map(x => x.name)));
+        const list = groups[perc].sort((a, b) => (a.dynFloor ?? 999999) - (b.dynFloor ?? 999999));
+        const groupNames = encodeURIComponent(JSON.stringify(list.map(x => x.name)));
+
         const tilesHtml = list.map(it => {
           const isSel = selected[activeDrawer].has(it.name);
-          const safeName = escapeHtml(it.name).replace(/'/g, "\\'");
-          // В меню выбора моделей показываем чистый PNG (attr_image)
-          const pngSrc = activeDrawer === "models" ? (it.attr_image || it.image || "") : (it.image || "");
-          const imgHtml = pngSrc
-            ? `<img src="${escapeHtml(pngSrc)}" loading="lazy" onerror="this.remove()" />`
-            : `<span style="font-size:18px;opacity:0.5;">${activeDrawer === 'backdrops' ? '🎨' : activeDrawer === 'symbols' ? '✨' : '🎁'}</span>`;
+          let visualHtml = "";
+          if (it.image) {
+            visualHtml = `<img src="${escapeHtml(it.image)}" loading="lazy" alt="" onerror="this.remove()" />`;
+          } else if (activeDrawer === "backdrops") {
+            visualHtml = `<div class="backdrop-swatch" style="background:${getBackdropGradient(it.name, it.color)};"></div>`;
+          } else {
+            visualHtml = `<svg class="svg-ico" style="width:22px;height:22px;color:var(--crimson-bright);" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><polygon points="12 2 15 9 22 9 16.5 14 18.5 21 12 17 5.5 21 7.5 14 2 9 9 9 12 2"/></svg>`;
+          }
+
+          const priceText = it.dynFloor != null ? `${fmtGram(it.dynFloor)} G` : "—";
           return `
-            <div class="attr-tile ${isSel ? 'selected' : ''}" onclick="toggleAttrItem('${activeDrawer}', '${safeName}')">
-              ${it.count != null ? `<span class="attr-count">${it.count}</span>` : ""}
-              <div class="attr-img-box">${imgHtml}</div>
+            <div class="attr-tile ${isSel ? 'selected' : ''}" data-type="${activeDrawer}" data-val="${escapeHtml(it.name)}">
+              <div class="attr-img-box">${visualHtml}</div>
               <div class="attr-name" title="${escapeHtml(it.name)}">${escapeHtml(it.name)}</div>
-              <div class="attr-price">${escapeHtml(it.floor_display || "—")} 💎</div>
+              <div class="attr-price">${priceText}</div>
             </div>
           `;
         }).join("");
 
         return `
-          <div class="rarity-group">
-            <div class="rarity-head">
-              <div>Редкость: <strong>${escapeHtml(perc)}%</strong>
-                <span class="select-all-btn" onclick="toggleRarityGroup('${activeDrawer}', '${namesEncoded}')">Выбрать все</span>
+          <div class="tier-group">
+            <div class="tier-head">
+              <div class="tier-title-wrap">
+                <span class="tier-badge">Редкость ${escapeHtml(perc)}%</span>
+                <span class="select-all-btn" data-type="${activeDrawer}" data-names="${groupNames}">Выбрать все</span>
               </div>
               <span>${list.length} шт.</span>
             </div>
@@ -1069,6 +2113,27 @@
       }).join("");
     }
 
+    // Делегированный клик по плиткам и кнопкам "Выбрать все"
+    document.getElementById("attrGroupsContainer").addEventListener("click", (e) => {
+      const selAll = e.target.closest(".select-all-btn");
+      if (selAll) {
+        const type = selAll.dataset.type;
+        const names = JSON.parse(decodeURIComponent(selAll.dataset.names));
+        const allChecked = names.every(n => selected[type].has(n));
+        names.forEach(n => allChecked ? selected[type].delete(n) : selected[type].add(n));
+        updateFilterPills();
+        renderSelectedChips();
+        renderAttrDrawer();
+        renderAllLanes();
+        return;
+      }
+
+      const tile = e.target.closest(".attr-tile");
+      if (tile) {
+        toggleAttrItem(tile.dataset.type, tile.dataset.val);
+      }
+    });
+
     function buildMarketAppUrl(address, modelName) {
       if (!address) return "";
       const parts = [`Model~${encodeURIComponent(modelName)}`];
@@ -1077,18 +2142,18 @@
       return `https://marketapp.org/collection/${address}/?attrs=${parts.join("|")}`;
     }
 
+    // === ОТРИСОВКА ЛЕНТЫ MARKETAPP ===
     function renderAllLanes() {
-      const colName = document.getElementById("collectionSelect").value;
       const lane = document.getElementById("lane-marketapp");
       const badge = document.getElementById("marketappCount");
 
-      if (!colName || !floorsData[colName]) {
+      if (!currentCollection || !floorsData[currentCollection]) {
         badge.textContent = "0 шт.";
-        lane.innerHTML = `<div class="lane-empty">Залей floors_cache.json в GitHub Pages</div>`;
+        lane.innerHTML = `<div class="lane-empty">Залей floors_cache.json в GitHub Pages для синхронизации</div>`;
         return;
       }
 
-      const colData = floorsData[colName];
+      const colData = floorsData[currentCollection];
       const address = colData.address || "";
       const modelsObj = colData.models || {};
       const hasModelFilter = selected.models.size > 0;
@@ -1100,13 +2165,12 @@
 
         const listings = Array.isArray(info.listings) ? info.listings : [];
         if (hasModelFilter && listings.length > 0) {
-          // Если выбрана модель (или несколько) — выгружаем все её реальные NFT-лоты
           listings.forEach(nft => {
             const pVal = nft.price_ton ?? info.floor_ton;
             const pDisp = nft.price_display || info.floor_display || "—";
             cards.push({
               title: nft.num ? `${modelName} ${nft.num}` : modelName,
-              tag: nft.num || `${info.perc || "?"}%`,
+              tag: nft.num || "",
               price_ton: pVal,
               price_display: pDisp,
               url: nft.url || buildMarketAppUrl(address, modelName) || info.url || "",
@@ -1115,10 +2179,9 @@
             });
           });
         } else {
-          // Если фильтры не выбраны — показываем по 1 лучшему лоту на каждую модель
           cards.push({
             title: modelName,
-            tag: `${info.perc || "?"}%`,
+            tag: "",
             price_ton: info.floor_ton,
             price_display: info.floor_display || "—",
             url: buildMarketAppUrl(address, modelName) || info.url || "",
@@ -1130,12 +2193,11 @@
 
       cards.sort((a, b) => (a.price_ton ?? 999999999) - (b.price_ton ?? 999999999));
 
-      // Ограничиваем до 30 карточек при выбранных моделях, чтобы не нагружать приложение
       const displayCards = hasModelFilter ? cards.slice(0, 30) : cards;
       badge.textContent = hasModelFilter ? `${displayCards.length} NFT` : `${displayCards.length} мод.`;
 
       if (!displayCards.length) {
-        lane.innerHTML = `<div class="lane-empty">По фильтру ничего не найдено</div>`;
+        lane.innerHTML = `<div class="lane-empty">По выбранным параметрам ничего не найдено</div>`;
         return;
       }
 
@@ -1147,27 +2209,24 @@
         return `
           <div class="gift-card" data-url="${escapeHtml(it.url)}" data-title="${escapeHtml(it.title)}: ${escapeHtml(it.price_display)} GRAM">
             <div class="gift-thumb">
-              <span class="gift-rarity-tag">${escapeHtml(it.tag)}</span>
-              ${it.image
-                ? `<img class="${imgClass}" src="${escapeHtml(it.image)}" alt="${escapeHtml(it.title)}" loading="lazy" onerror="this.outerHTML='<span style=\\'font-size:18px;opacity:0.4\\'>🎁</span>'" />`
-                : `<span style="font-size:18px;opacity:0.4">🎁</span>`
-              }
+              ${it.tag ? `<span class="gift-tag">${escapeHtml(it.tag)}</span>` : ""}
+              ${it.image ? `<img class="${imgClass}" src="${escapeHtml(it.image)}" alt="${escapeHtml(it.title)}" loading="lazy" onerror="this.remove()" />` : ""}
             </div>
             <div class="gift-model" title="${escapeHtml(it.title)}">${escapeHtml(it.title)}</div>
             <div class="price-box">
-              <div class="price-gram">💎 ${escapeHtml(it.price_display)}</div>
+              <div class="price-gram">${escapeHtml(it.price_display)} GRAM</div>
               ${rubStr ? `<div class="price-rub">${rubStr}</div>` : ""}
             </div>
           </div>
         `;
       }).join("");
-
-      lane.querySelectorAll(".gift-card").forEach(card => {
-        card.addEventListener("click", () => {
-          openExternal(card.dataset.url, card.dataset.title);
-        });
-      });
     }
+
+    document.getElementById("lane-marketapp").addEventListener("click", (e) => {
+      const card = e.target.closest(".gift-card");
+      if (!card) return;
+      openExternal(card.dataset.url, card.dataset.title);
+    });
 
     function sendAction(action, payload) {
       if (tg && tg.HapticFeedback) tg.HapticFeedback.impactOccurred("medium");
@@ -1175,7 +2234,7 @@
       if (tg && tg.initDataUnsafe && tg.initDataUnsafe.user) {
         tg.sendData(data);
       } else {
-        showToast(`Команда: ${action}`);
+        showToast(`Команда отправлена: ${action}`);
       }
     }
 
@@ -1185,7 +2244,7 @@
       sendAction("update_settings", { preview_retry_enabled: retry, ar_enabled: ar });
     }
 
-    setupStripInteractions("lane-marketapp");
+    ["lane-marketapp", "lane-mrkt", "lane-portals", "lane-telegram"].forEach(setupSmoothLane);
     loadFloorsCache();
   </script>
 </body>
